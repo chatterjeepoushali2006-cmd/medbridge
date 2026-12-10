@@ -1,0 +1,953 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MedBridge — Medicine Supply Intelligence</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f4f7f6;color:#132a25;line-height:1.45}
+header{background:#0f5c4d;color:#fff;padding:18px 16px}
+.header-inner{max-width:1020px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.notice-pill{background:#ffffff24;border:1px solid #ffffff4d;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+main{max-width:1020px;margin:0 auto;padding:16px}
+section{background:#fff;border-radius:10px;padding:16px;margin-bottom:16px;box-shadow:0 1px 3px #0001;border:1px solid #e1ebe8}
+h1{margin:0 0 4px;font-size:24px}
+h2{margin:0 0 10px;font-size:18px;color:#0f5c4d}
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.stat-card{background:#fff;border:1px solid #d5e4e0;border-radius:10px;padding:14px;box-shadow:0 1px 2px #0001}
+.stat-label{font-size:13px;color:#475e59;margin-bottom:4px}
+.stat-val{font-size:26px;font-weight:700;line-height:1.15;color:#132a25}
+.stat-val.red{color:#b3261e}
+.stat-val.amber{color:#8a5200}
+.stat-val.green{color:#146334}
+.controls-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;align-items:end}
+.control-box label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+input[type="range"]{width:100%;accent-color:#0f5c4d;cursor:pointer}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+button{padding:8px 14px;border-radius:6px;border:1px solid #0f5c4d;background:#0f5c4d;color:#fff;cursor:pointer;font-size:14px;font-weight:600}
+button:hover{background:#0b483c}
+button:focus-visible,input:focus-visible{outline:3px solid #0b6e99;outline-offset:2px}
+button.alt{background:#fff;color:#0f5c4d}
+button.alt:hover{background:#eef5f3}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:disabled:hover{background:#0f5c4d}
+button.alt:disabled:hover{background:#fff}
+button.chip{background:#eef5f3;color:#0f5c4d;border-color:#c2dad4;font-weight:500;font-size:13px;padding:6px 11px;border-radius:999px}
+button.chip:hover{background:#dcece8}
+.urg{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px}
+.urg-High{background:#fdf2f2;color:#b3261e;border:1px solid #e6b8b5}
+.urg-Medium{background:#fff7e6;color:#8a5200;border:1px solid #ebd09e}
+.urg-Low{background:#eef7f1;color:#146334;border:1px solid #b7dec5}
+.cover-list{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.cover-row{display:flex;flex-direction:column;gap:4px}
+.cover-meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;flex-wrap:wrap}
+.bar-track{width:100%;height:12px;background:#e7efed;border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px}
+.bar-red{background:#b3261e}.bar-amber{background:#b86b00}.bar-green{background:#1b7a43}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.scroll{overflow-x:auto;max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 7px;border-bottom:1px solid #e3ebe9;vertical-align:top}
+th{color:#354d48;font-weight:600;background:#f8fbfa}
+.red{color:#b3261e;font-weight:700}.amber{color:#8a5200;font-weight:700}.green{color:#146334;font-weight:700}
+.card{border:1px solid #cfdedb;border-radius:8px;padding:12px;margin:10px 0;background:#fcfefe}
+.card p{margin:6px 0 10px}
+small,.muted{color:#4d635e;font-size:13px}
+.alert-err{background:#fdf2f2;border:1px solid #e6b8b5;color:#8c1d18;border-radius:8px;padding:10px 12px;margin-top:10px;font-size:14px}
+.alert-ok{background:#eef7f1;border:1px solid #b7dec5;color:#14572d;border-radius:8px;padding:10px 12px;margin-top:10px;font-size:14px}
+.ask-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.mode-badge{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#eef5f3;color:#0f5c4d;border:1px solid #c2dad4}
+.mode-badge.ai{background:#e7f3fe;color:#0b5394;border-color:#b3d7fb}
+.ask-form{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ask-form input[type="text"]{flex:1 1 220px;min-width:0;padding:9px 11px;border:1px solid #b9cdc8;border-radius:6px;font-size:14px;color:#132a25}
+.ask-answer{margin-top:12px;background:#f7faf9;border:1px solid #d5e4e0;border-radius:8px;padding:12px;font-size:14px}
+.how-list{margin:8px 0 0;padding-left:18px;font-size:14px}
+.how-list li{margin-bottom:5px}
+.file-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type="file"]{font-size:13px;max-width:100%}
+@media (max-width:600px){
+  header{padding:14px 12px}
+  main{padding:12px}
+  section{padding:13px}
+  h1{font-size:21px}
+  .stat-val{font-size:22px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div>
+      <h1>MedBridge</h1>
+      <div>AI-powered medicine supply &amp; redistribution intelligence</div>
+    </div>
+    <div class="notice-pill" id="dataNotice" role="status">Data is simulated</div>
+  </div>
+</header>
+
+<main>
+  <div class="summary-grid" aria-label="Supply summary metrics">
+    <div class="stat-card">
+      <div class="stat-label">Critical items</div>
+      <div class="stat-val red" id="sumCritical">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Units at risk of expiry</div>
+      <div class="stat-val amber" id="sumExpiry">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Transfers pending</div>
+      <div class="stat-val" id="sumTransfers">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Stockouts prevented if approved</div>
+      <div class="stat-val green" id="sumPrevented">0</div>
+    </div>
+  </div>
+
+  <section aria-labelledby="askHeading">
+    <div class="ask-head">
+      <h2 id="askHeading" style="margin:0">Ask MedBridge</h2>
+      <span class="mode-badge" id="askMode" role="status" aria-live="polite">Offline analyst mode</span>
+    </div>
+    <small>Ask about risks, priorities, transfers, or expiry based on the current numbers.</small>
+    <div class="btn-row" aria-label="Example questions">
+      <button type="button" class="chip example-q">Which facility is most at risk and why?</button>
+      <button type="button" class="chip example-q">What should I do first today?</button>
+      <button type="button" class="chip example-q">Why is this transfer recommended?</button>
+      <button type="button" class="chip example-q">What will expire unused?</button>
+    </div>
+    <form class="ask-form" id="askForm">
+      <label for="askInput" style="position:absolute;left:-9999px">Ask a supply question</label>
+      <input type="text" id="askInput" placeholder="Ask a question about current stockouts, transfers, or orders..." autocomplete="off">
+      <button type="submit" id="askBtn">Ask</button>
+    </form>
+    <div id="askAnswer" class="ask-answer" hidden aria-live="polite"></div>
+  </section>
+
+  <section aria-labelledby="agentHeading">
+    <div class="ask-head">
+      <h2 id="agentHeading" style="margin:0">AI Action Agent</h2>
+      <span class="mode-badge" id="agentMode" role="status" aria-live="polite">Offline analyst mode</span>
+    </div>
+    <small>Generate a ranked plan of up to 5 actions. Nothing is applied without staff approval.</small>
+    <div class="btn-row">
+      <button type="button" id="genPlanBtn">Generate today's action plan</button>
+    </div>
+    <div id="agentPlan" aria-live="polite"></div>
+    <div id="agentApproved"></div>
+  </section>
+
+  <section aria-labelledby="simHeading">
+    <h2 id="simHeading">What-if scenarios</h2>
+    <div class="controls-grid">
+      <div class="control-box">
+        <label for="mult">Demand level: <b id="mv">100%</b></label>
+        <input id="mult" type="range" min="50" max="250" step="10" value="100">
+      </div>
+      <div class="control-box">
+        <label for="delay">Supplier delay: <b id="dv">+0 days</b></label>
+        <input id="delay" type="range" min="0" max="10" step="1" value="0">
+      </div>
+    </div>
+    <div class="btn-row" aria-label="Preset scenarios">
+      <button type="button" class="chip" id="scenDengue">Dengue outbreak</button>
+      <button type="button" class="chip" id="scenDelay">Supplier delay</button>
+      <button type="button" class="chip" id="scenNormal">Normal</button>
+      <button type="button" class="alt" id="reset" aria-label="Reset sliders and transfer decisions">Reset simulation</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="dataHeading">
+    <h2 id="dataHeading">Supply data (CSV upload or demo)</h2>
+    <div class="file-row">
+      <label for="csvFile" style="font-size:14px;font-weight:600">Upload CSV:</label>
+      <input type="file" id="csvFile" accept=".csv,text/csv" aria-label="Upload medicine stock CSV file">
+    </div>
+    <div class="btn-row">
+      <button type="button" class="alt" id="downloadCsv">Download sample CSV</button>
+      <button type="button" class="alt" id="useDemo">Use demo data</button>
+    </div>
+    <small>Required columns: <code>facility, medicine, daily_use, units, days_to_expiry, lead_time_days</code> (multiple batch rows allowed; 1-day travel assumed between different facilities).</small>
+    <div id="csvStatus" role="status" aria-live="polite"></div>
+  </section>
+
+  <section aria-labelledby="coverHeading">
+    <h2 id="coverHeading">Days of cover</h2>
+    <small>Sorted most urgent first (bar scale 0–60+ days; red = Critical, amber = Watch, green = OK).</small>
+    <div id="coverBars" class="cover-list"></div>
+  </section>
+
+  <section>
+    <h2>1. Stockout warnings</h2>
+    <div class="scroll" id="risk"></div>
+    <p style="margin:8px 0 0"><small>Forecast confidence: Low if daily usage varies heavily (SD &gt; 40% of mean) or usage is zero; Medium if 25%–40%; High otherwise.</small></p>
+  </section>
+  <section><h2>2. Expiry alerts</h2><div class="scroll" id="expiry"></div></section>
+  <section>
+    <h2>3. Suggested transfers</h2>
+    <small>Needs approval by authorised staff.</small>
+    <div id="transfers"></div>
+    <div class="btn-row">
+      <button type="button" class="alt" id="downloadLogBtn" disabled>Download approved plan (CSV)</button>
+    </div>
+    <div id="log"></div>
+  </section>
+  <section><h2>4. Purchase plan</h2><div class="scroll" id="buy"></div></section>
+
+  <section aria-labelledby="howHeading">
+    <h2 id="howHeading">How it decides</h2>
+    <ul class="how-list">
+      <li><b>Demand forecast:</b> weights recent 14-day consumption (60%) more than the 90-day average (40%), then scales by the demand slider.</li>
+      <li><b>Expiry-first simulation:</b> simulates day-by-day consumption over 365 days using earliest-expiry batches first (FEFO) to find exact stockout and waste dates.</li>
+      <li><b>Safe transfers:</b> only suggests transfers where the sender stays covered for <i>supplier lead time + supplier delay + 7 safety days</i> and the receiver can use the stock before it expires (after travel).</li>
+      <li><b>Purchase plan:</b> orders enough for <i>effective lead time + 30 review days</i> minus usable stock whenever a facility is in Watch or Critical status.</li>
+    </ul>
+    <p style="margin:10px 0 0"><small><b>Notice:</b> Built-in figures are simulated for demonstration. Verify physical counts and clinical urgency before dispatching stock.</small></p>
+  </section>
+</main>
+
+<script>
+const DEMO_FAC=['Facility A','Facility B','Facility C'];
+const DEMO_TRAVEL=[[0,1,2],[1,0,1],[2,1,0]]; // days between facilities
+// name, supplier lead time (days), then per facility: [average daily use, batches [units, days to expiry]]
+const DEMO_MEDS=[
+ ['Paracetamol 500mg',10,[[12,[[48,200]]],[10,[[400,45],[600,300]]],[6,[[130,150]]]]],
+ ['ORS sachets',7,[[5,[[220,300]]],[8,[[30,120]]],[4,[[260,40]]]]],
+ ['Amoxicillin 250mg',14,[[6,[[300,25]]],[15,[[90,200]]],[9,[[250,250]]]]],
+ ['Metformin 500mg',12,[[9,[[400,365]]],[7,[[250,280]]],[11,[[55,200]]]]]
+];
+
+let FAC=DEMO_FAC.slice();
+let TRAVEL=DEMO_TRAVEL.map(r=>r.slice());
+let MEDS=JSON.parse(JSON.stringify(DEMO_MEDS));
+let isDemoData=true;
+
+const SAFETY=7, REVIEW=30, YEAR=365;
+// 90 days of repeatable simulated consumption history
+function history(avg,seed){
+  let s=seed;
+  return Array.from({length:90},()=>{s=(s*16807)%2147483647;return Math.max(0,Math.round(avg*(0.75+0.5*s/2147483647)))});
+}
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+let stock,hist,approved,rejected,lastComputed=null,auditLog=[],actionPlan=[],approvedActions=[];
+function init(){
+  stock=MEDS.map(m=>m[2].map(f=>f[1].map(b=>({q:b[0],exp:b[1],from:0}))));
+  hist=MEDS.map((m,i)=>m[2].map((f,j)=>history(f[0],1000+i*37+j*101)));
+  approved=[];rejected=new Set();auditLog=[];actionPlan=[];approvedActions=[];
+}
+const mult=()=>Number(document.getElementById('mult').value)/100;
+const delay=()=>Number(document.getElementById('delay').value);
+// forecast: recent 14 days weigh more than the 90-day average
+const rate=(m,f)=>(0.6*mean(hist[m][f].slice(-14))+0.4*mean(hist[m][f]))*mult();
+
+// day-by-day simulation, using the earliest-expiry stock first
+function sim(batches,r,days){
+  const b=batches.map(x=>({...x})).sort((x,y)=>x.exp-y.exp);
+  let out=null,wasted=0,unmet=0;
+  for(let d=0;d<days;d++){
+    let need=r;
+    for(const x of b){
+      if(x.q<=0||d<x.from)continue;
+      if(d>=x.exp){wasted+=x.q;x.q=0;continue}
+      const use=Math.min(x.q,need);x.q-=use;need-=use;
+    }
+    if(need>1e-9){unmet+=need;if(out===null)out=d}
+  }
+  return {out,wasted:Math.round(wasted),unmet};
+}
+const total=b=>b.reduce((s,x)=>s+x.q,0);
+// take q units from the donor, earliest expiry first, that survive the journey
+function split(batches,q,travel){
+  const keep=batches.map(x=>({...x})).sort((x,y)=>x.exp-y.exp),move=[];
+  for(const x of keep){
+    if(q<=0)break;
+    if(x.exp<=travel||x.from>0)continue;
+    const n=Math.min(x.q,q);x.q-=n;q-=n;move.push({q:n,exp:x.exp,from:travel});
+  }
+  return {keep:keep.filter(x=>x.q>0),move};
+}
+function plan(){
+  const s=JSON.parse(JSON.stringify(stock)),out=[],extra=delay();
+  MEDS.forEach(([name,baseLead],m)=>{
+    const lead=baseLead+extra,cover=lead+SAFETY;
+    // largest safe quantity from -> to, up to "want"
+    const best=(from,to,want)=>{
+      const t=TRAVEL[from][to],base=sim(s[m][to],rate(m,to),YEAR).wasted;
+      for(let q=Math.min(want,Math.floor(total(s[m][from])));q>0;q--){
+        const p=split(s[m][from],q,t);
+        if(total(p.move)<q)continue;
+        if(sim(p.keep,rate(m,from),cover).unmet>0)continue;   // sender stays safe
+        if(sim([...s[m][to],...p.move],rate(m,to),YEAR).wasted>base)continue; // usable before expiry
+        return {q,p,t};
+      }
+    };
+    const apply=(from,to,r,type)=>{
+      const key=[m,from,to].join('-');
+      const before=sim(s[m][to],rate(m,to),YEAR).out;
+      const wasteBefore=sim(s[m][from],rate(m,from),YEAR).wasted;
+      s[m][from]=r.p.keep;s[m][to]=[...s[m][to],...r.p.move];
+      out.push({key,m,from,to,q:r.q,t:r.t,type,before,lead,
+        saved:Math.max(0,wasteBefore-sim(s[m][from],rate(m,from),YEAR).wasted),
+        after:sim(s[m][to],rate(m,to),YEAR).out});
+    };
+    // shortages first, most urgent first
+    FAC.map((_,f)=>({f,o:sim(s[m][f],rate(m,f),cover).out}))
+      .filter(x=>x.o!==null).sort((a,b)=>a.o-b.o).forEach(({f:to})=>{
+        FAC.map((_,f)=>f).filter(f=>f!==to).sort((a,b)=>TRAVEL[a][to]-TRAVEL[b][to]).forEach(from=>{
+          const want=Math.ceil(sim(s[m][to],rate(m,to),cover).unmet);
+          if(want<=0||rejected.has([m,from,to].join('-')))return;
+          const r=best(from,to,want);if(r)apply(from,to,r,'Prevent stockout');
+        });
+      });
+    // then rescue stock that would expire
+    FAC.forEach((_,from)=>FAC.forEach((_,to)=>{
+      if(from===to||rejected.has([m,from,to].join('-')))return;
+      const waste=sim(s[m][from],rate(m,from),YEAR).wasted;
+      if(waste<10)return;
+      const r=best(from,to,waste);if(r&&r.q>=10)apply(from,to,r,'Avoid expiry');
+    }));
+  });
+  return {list:out,afterStock:s};
+}
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const table=(head,rows)=>rows.length?`<table><tr>${head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`:'<p class="green">Nothing to act on.</p>';
+const days=o=>o===null?'over a year':o+(o===1?' day':' days');
+
+function forecastConfidence(m,f){
+  const arr=hist[m][f],mu=mean(arr);
+  if(mu<=0||rate(m,f)<=0)return 'Low';
+  const sd=Math.sqrt(arr.reduce((s,x)=>s+(x-mu)*(x-mu),0)/arr.length);
+  const ratio=sd/mu;
+  if(ratio>0.40)return 'Low';
+  if(ratio>=0.25)return 'Medium';
+  return 'High';
+}
+
+function render(){
+  const dVal=delay();
+  document.getElementById('mv').textContent=Math.round(mult()*100)+'%';
+  document.getElementById('dv').textContent=`+${dVal} ${dVal===1?'day':'days'}`;
+  const risk=[],exp=[],buy=[],coverItems=[];
+  const riskData=[],expData=[],buyData=[];
+  let criticalCount=0,expiryRiskUnits=0;
+
+  MEDS.forEach(([name,baseLead],m)=>FAC.forEach((fac,f)=>{
+    const lead=baseLead+dVal;
+    const r=rate(m,f),have=total(stock[m][f]);
+    if(!isDemoData&&have===0&&r===0)return;
+    const res=sim(stock[m][f],r,YEAR);
+    const conf=forecastConfidence(m,f);
+    const level=res.out===null?['green','OK']:res.out<lead?['red','Critical']:res.out<lead+SAFETY?['amber','Watch']:['green','OK'];
+    if(level[1]==='Critical')criticalCount++;
+    expiryRiskUnits+=res.wasted;
+    risk.push({o:res.out??999,row:[esc(fac),esc(name),Math.round(have),r.toFixed(1),`<span class="${conf==='Low'?'red':conf==='Medium'?'amber':'green'}">${conf}</span>`,days(res.out),`<span class="${level[0]}">${level[1]}</span>`]});
+    riskData.push({facility:fac,medicine:name,stock:Math.round(have),dailyUse:Number(r.toFixed(1)),confidence:conf,runsOutInDays:res.out,leadTimeDays:lead,status:level[1]});
+    coverItems.push({o:res.out??999,fac,name,out:res.out,color:level[0],status:level[1]});
+    if(res.wasted>0){
+      const validExp=stock[m][f].filter(x=>x.q>0).map(x=>x.exp);
+      const first=validExp.length?Math.min(...validExp):0;
+      exp.push([esc(fac),esc(name),res.wasted,first+' days','Use earliest batch first; see transfers']);
+      expData.push({facility:fac,medicine:name,unitsToExpire:res.wasted,earliestExpiryDays:first});
+    }
+    if(level[1]!=='OK'){
+      const q=Math.ceil(r*(lead+REVIEW)-(have-res.wasted));
+      if(q>0){
+        const note=res.out<lead?'Order now; stock ends before delivery':'Order now';
+        buy.push([esc(fac),esc(name),q,lead+' days',note]);
+        buyData.push({facility:fac,medicine:name,unitsToOrder:q,leadTimeDays:lead,note});
+      }
+    }
+  }));
+
+  risk.sort((a,b)=>a.o-b.o);
+  coverItems.sort((a,b)=>a.o-b.o);
+  riskData.sort((a,b)=>(a.runsOutInDays??999)-(b.runsOutInDays??999));
+  document.getElementById('risk').innerHTML=table(['Facility','Medicine','Stock','Daily use','Confidence','Runs out in','Status'],risk.map(x=>x.row));
+  document.getElementById('expiry').innerHTML=table(['Facility','Medicine','Units likely to expire','Earliest expiry','Action'],exp);
+  document.getElementById('buy').innerHTML=table(['Facility','Medicine','Units to order','Lead time','Note'],buy);
+
+  const coverBox=document.getElementById('coverBars');
+  coverBox.textContent='';
+  coverItems.forEach(item=>{
+    const row=document.createElement('div');row.className='cover-row';
+    const meta=document.createElement('div');meta.className='cover-meta';
+    const title=document.createElement('span');title.textContent=`${item.fac} — ${item.name}`;
+    const label=document.createElement('span');label.className=item.color;label.textContent=`${days(item.out)} (${item.status})`;
+    meta.appendChild(title);meta.appendChild(label);
+    const track=document.createElement('div');track.className='bar-track';track.setAttribute('role','img');
+    track.setAttribute('aria-label',`${item.fac} ${item.name}: ${days(item.out)} of cover, ${item.status}`);
+    const pct=item.out===null?100:Math.max(4,Math.min(100,Math.round((item.out/60)*100)));
+    const fill=document.createElement('div');fill.className=`bar-fill bar-${item.color}`;fill.style.width=pct+'%';
+    const sr=document.createElement('span');sr.className='sr-only';sr.textContent=`${item.fac} ${item.name}: ${days(item.out)}, ${item.status}`;
+    track.appendChild(fill);
+    row.appendChild(meta);row.appendChild(track);row.appendChild(sr);
+    coverBox.appendChild(row);
+  });
+
+  const {list,afterStock}=plan();
+  let stockoutsPrevented=0;
+  MEDS.forEach(([,baseLead],m)=>FAC.forEach((_,f)=>{
+    const lead=baseLead+dVal,cover=lead+SAFETY,r=rate(m,f);
+    if(!isDemoData&&total(stock[m][f])===0&&r===0)return;
+    const beforeOut=sim(stock[m][f],r,cover).out;
+    if(beforeOut===null)return;
+    const afterOut=sim(afterStock[m][f],r,cover).out;
+    if(afterOut===null||(beforeOut<lead&&afterOut>=lead))stockoutsPrevented++;
+  }));
+
+  document.getElementById('sumCritical').textContent=criticalCount;
+  document.getElementById('sumExpiry').textContent=expiryRiskUnits;
+  document.getElementById('sumTransfers').textContent=list.length;
+  document.getElementById('sumPrevented').textContent=stockoutsPrevented;
+
+  const box=document.getElementById('transfers');
+  box.innerHTML=list.length?'':'<p class="green">No safe transfer available.</p>';
+  const transferData=[];
+  list.forEach(p=>{
+    const d=document.createElement('div');d.className='card';
+    const medName=MEDS[p.m][0],fromFac=FAC[p.from],toFac=FAC[p.to];
+    const why=p.type==='Prevent stockout'
+      ?`${esc(toFac)} runs out in ${days(p.before)}, and a new order takes ${p.lead} days. This transfer arrives in ${p.t} day(s) and extends stock to ${days(p.after)}.${p.before!==null&&p.t>p.before?' <b class="red">It arrives after stock ends, so act urgently.</b>':''}`
+      :`${esc(fromFac)} cannot use all its stock before expiry. ${esc(toFac)} can. About ${p.saved} units are saved from waste.`;
+    d.innerHTML=`<b>${esc(p.type)}:</b> send ${p.q} ${esc(medName)} from ${esc(fromFac)} to ${esc(toFac)}<p>${why}<br><small>Checked: sender stays covered for ${p.lead+SAFETY} days, and receiver can use the units before expiry.</small></p><button type="button">Approve</button><button type="button" class="alt">Reject</button>`;
+    const [yes,no]=d.querySelectorAll('button');
+    yes.setAttribute('aria-label',`Approve transfer of ${p.q} ${medName} from ${fromFac} to ${toFac}`);
+    no.setAttribute('aria-label',`Reject transfer of ${p.q} ${medName} from ${fromFac} to ${toFac}`);
+    yes.onclick=()=>{
+      const x=split(stock[p.m][p.from],p.q,p.t);
+      stock[p.m][p.from]=x.keep;stock[p.m][p.to].push(...x.move);
+      const ts=new Date().toISOString();
+      approved.push(`${ts} — ${p.q} ${medName}: ${fromFac} → ${toFac} (arrives in ${p.t} day(s))`);
+      auditLog.push({time:ts,type:p.type,medicine:medName,from:fromFac,to:toFac,units:p.q,status:'Approved'});
+      render();
+    };
+    no.onclick=()=>{rejected.add(p.key);render()};
+    box.appendChild(d);
+    transferData.push({key:p.key,type:p.type,medicine:medName,from:fromFac,to:toFac,quantity:p.q,travelDays:p.t,beforeDays:p.before,afterDays:p.after,leadTimeDays:p.lead,savedUnits:p.saved});
+  });
+  document.getElementById('log').innerHTML=approved.length?'<h3>Approved transfers &amp; audit log</h3><ul>'+approved.map(a=>`<li>${esc(a)}</li>`).join('')+'</ul>':'';
+  document.getElementById('downloadLogBtn').disabled=auditLog.length===0;
+  renderAgentUI();
+
+  lastComputed={
+    dataset:isDemoData?'Simulated demo data':'Uploaded CSV data',
+    demandMultiplierPercent:Math.round(mult()*100),
+    supplierDelayDays:dVal,
+    summary:{criticalCount,expiryRiskUnits,transfersPending:list.length,stockoutsPrevented},
+    stockoutWarnings:riskData,
+    expiryAlerts:expData,
+    suggestedTransfers:transferData,
+    purchasePlan:buyData,
+    approvedTransfers:approved.slice()
+  };
+}
+
+// --- CSV support ---
+function parseCSVLine(line){
+  const out=[];let cur='',inQ=false;
+  for(let i=0;i<line.length;i++){
+    const ch=line[i];
+    if(inQ){
+      if(ch==='"'&&line[i+1]==='"'){cur+='"';i++}
+      else if(ch==='"')inQ=false;
+      else cur+=ch;
+    }else{
+      if(ch==='"')inQ=true;
+      else if(ch===','){out.push(cur.trim());cur=''}
+      else cur+=ch;
+    }
+  }
+  if(inQ)throw new Error('Unclosed quote in CSV row.');
+  out.push(cur.trim());
+  return out;
+}
+
+function loadCSVText(text){
+  const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/).filter(l=>l.trim().length>0);
+  if(lines.length<2)throw new Error('The CSV file must include a header row and at least one data row.');
+  const headers=parseCSVLine(lines[0]).map(h=>h.toLowerCase());
+  const req=['facility','medicine','daily_use','units','days_to_expiry','lead_time_days'];
+  const missing=req.filter(c=>!headers.includes(c));
+  if(missing.length)throw new Error(`Missing required column(s): ${missing.join(', ')}. Expected: ${req.join(', ')}.`);
+
+  const idx=Object.fromEntries(req.map(c=>[c,headers.indexOf(c)]));
+  const facList=[],medMap=new Map();
+  const getFacIdx=name=>{let i=facList.indexOf(name);if(i===-1){i=facList.length;facList.push(name)}return i};
+
+  for(let r=1;r<lines.length;r++){
+    const rowNum=r+1;
+    const cols=parseCSVLine(lines[r]);
+    if(cols.length!==headers.length)throw new Error(`Row ${rowNum} has ${cols.length} value(s), expected ${headers.length}.`);
+    const fac=cols[idx.facility],med=cols[idx.medicine];
+    if(!fac||!med)throw new Error(`Row ${rowNum} is missing a facility or medicine name.`);
+
+    const num=(col,label)=>{
+      const raw=cols[idx[col]];
+      if(raw===''||raw===undefined)throw new Error(`Row ${rowNum} (${fac}, ${med}): '${label}' is empty.`);
+      const val=Number(raw);
+      if(!Number.isFinite(val)||val<0)throw new Error(`Row ${rowNum} (${fac}, ${med}): '${label}' must be a non-negative number (got '${raw}').`);
+      return val;
+    };
+    const dailyUse=num('daily_use','daily_use');
+    const units=num('units','units');
+    const expDays=num('days_to_expiry','days_to_expiry');
+    const leadDays=num('lead_time_days','lead_time_days');
+
+    const fi=getFacIdx(fac);
+    if(!medMap.has(med))medMap.set(med,{lead:leadDays,byFac:new Map()});
+    const mEntry=medMap.get(med);
+    if(leadDays>mEntry.lead)mEntry.lead=leadDays;
+    if(!mEntry.byFac.has(fi))mEntry.byFac.set(fi,{dailyUse,batches:[]});
+    mEntry.byFac.get(fi).batches.push([units,Math.round(expDays)]);
+  }
+
+  FAC=facList;
+  TRAVEL=FAC.map((_,i)=>FAC.map((_,j)=>i===j?0:1));
+  MEDS=Array.from(medMap.entries()).map(([name,info])=>[
+    name,
+    info.lead,
+    FAC.map((_,fi)=>{
+      const fData=info.byFac.get(fi);
+      return fData?[fData.dailyUse,fData.batches]:[0,[]];
+    })
+  ]);
+  isDemoData=false;
+  document.getElementById('dataNotice').textContent=`Uploaded CSV (${FAC.length} facilities) — Data is simulated`;
+  init();render();
+  return {facilities:FAC.length,medicines:MEDS.length,rows:lines.length-1};
+}
+
+function buildSampleCSV(){
+  const rows=['facility,medicine,daily_use,units,days_to_expiry,lead_time_days'];
+  DEMO_MEDS.forEach(([med,lead,facs])=>{
+    facs.forEach(([dailyUse,batches],fi)=>{
+      batches.forEach(([units,exp])=>{
+        rows.push(`${DEMO_FAC[fi]},${med},${dailyUse},${units},${exp},${lead}`);
+      });
+    });
+  });
+  return rows.join('\n');
+}
+
+function setCsvStatus(msg,isError){
+  const el=document.getElementById('csvStatus');
+  if(!msg){el.innerHTML='';return}
+  el.innerHTML=`<div class="${isError?'alert-err':'alert-ok'}">${esc(msg)}</div>`;
+}
+
+// --- Ask MedBridge (AI + Offline Analyst Fallback) ---
+function localAnalyst(question,ctx){
+  const q=question.toLowerCase();
+  const s=ctx.summary;
+  const risks=ctx.stockoutWarnings;
+  const transfers=ctx.suggestedTransfers;
+  const exp=ctx.expiryAlerts;
+  const buy=ctx.purchasePlan;
+
+  const urgent=risks.filter(x=>x.runsOutInDays!==null);
+  const topRisk=urgent[0];
+
+  if(/expire|expiry|waste|unused/.test(q)){
+    if(!exp.length)return 'No units are projected to expire unused in the next 365 days under current demand.';
+    const details=exp.slice(0,4).map(e=>`${e.facility} (${e.medicine}: ${e.unitsToExpire} units, earliest in ${e.earliestExpiryDays} days)`).join('; ');
+    const rescue=transfers.filter(t=>t.type==='Avoid expiry');
+    const rescueText=rescue.length?` Suggested expiry-rescue transfers can save ${rescue.reduce((a,b)=>a+b.savedUnits,0)} units.`:'';
+    return `${s.expiryRiskUnits} units are at risk of expiring unused: ${details}.${rescueText}`;
+  }
+
+  if(/transfer|redistribute|why is this|recommended|move/.test(q)){
+    if(!transfers.length)return 'No safe transfers are currently suggested. Either no donor has enough surplus above lead time + 7 safety days, or pending transfers were already approved/rejected.';
+    const first=transfers[0];
+    if(first.type==='Prevent stockout'){
+      return `Top recommendation: send ${first.quantity} ${first.medicine} from ${first.from} to ${first.to}. ${first.to} runs out in ${days(first.beforeDays)} vs a ${first.leadTimeDays}-day order lead time. Moving stock takes ${first.travelDays} day(s), extends cover to ${days(first.afterDays)}, and keeps ${first.from} safe for ${first.leadTimeDays+SAFETY} days.`;
+    }
+    return `Top recommendation: send ${first.quantity} ${first.medicine} from ${first.from} to ${first.to} to avoid expiry, saving about ${first.savedUnits} units before they spoil.`;
+  }
+
+  if(/first|today|priority|do now|urgent/.test(q)){
+    const steps=[];
+    if(transfers.length){
+      const t=transfers[0];
+      steps.push(`1) Approve sending ${t.quantity} ${t.medicine} from ${t.from} to ${t.to} (arrives in ${t.travelDays} day(s)).`);
+    }
+    const critBuys=buy.filter(b=>b.note.includes('before delivery'));
+    if(critBuys.length){
+      const b=critBuys[0];
+      steps.push(`2) Place an immediate order for ${b.unitsToOrder} ${b.medicine} at ${b.facility} (${b.leadTimeDays}-day lead time).`);
+    }else if(buy.length){
+      const b=buy[0];
+      steps.push(`2) Order ${b.unitsToOrder} ${b.medicine} for ${b.facility}.`);
+    }
+    if(!steps.length)return 'No urgent actions today: all facilities have safe stock coverage and zero pending transfers.';
+    return `${steps.join(' ')} Approving all ${s.transfersPending} pending transfer(s) prevents ${s.stockoutsPrevented} stockout(s).`;
+  }
+
+  if(/most at risk|which facility|risk|critical|shortage|run out/.test(q)){
+    if(!topRisk)return 'No facility is currently at risk of running out within the next year.';
+    const criticals=risks.filter(x=>x.status==='Critical');
+    const coverInfo=transfers.find(t=>t.to===topRisk.facility&&t.medicine===topRisk.medicine);
+    const fix=coverInfo?` A ${coverInfo.quantity}-unit transfer from ${coverInfo.from} can extend cover to ${days(coverInfo.afterDays)}.`:' An immediate purchase order is needed.';
+    return `${topRisk.facility} is most at risk for ${topRisk.medicine}: only ${topRisk.stock} units remain at ${topRisk.dailyUse}/day, running out in ${days(topRisk.runsOutInDays)} against a ${topRisk.leadTimeDays}-day lead time (${criticals.length} critical item(s) total).${fix}`;
+  }
+
+  // Match specific facility or medicine mentioned
+  const matchedMed=risks.find(x=>q.includes(x.medicine.toLowerCase()));
+  const matchedFac=risks.find(x=>q.includes(x.facility.toLowerCase()));
+  if(matchedMed||matchedFac){
+    const subset=risks.filter(x=>(!matchedMed||x.medicine===matchedMed.medicine)&&(!matchedFac||x.facility===matchedFac.facility));
+    return subset.slice(0,3).map(x=>`${x.facility} — ${x.medicine}: ${x.stock} units (${x.dailyUse}/day), runs out in ${days(x.runsOutInDays)} [${x.status}]`).join('. ')+'.';
+  }
+
+  if(/order|buy|purchase/.test(q)){
+    if(!buy.length)return 'No purchase orders are currently needed because all items are in OK status.';
+    return `${buy.length} order(s) recommended: `+buy.slice(0,4).map(b=>`${b.unitsToOrder} ${b.medicine} for ${b.facility} (${b.leadTimeDays}d lead)`).join('; ')+'.';
+  }
+
+  return `Summary (${ctx.demandMultiplierPercent}% demand, +${ctx.supplierDelayDays}d delay): ${s.criticalCount} critical item(s), ${s.expiryRiskUnits} units at expiry risk, ${s.transfersPending} pending transfer(s) preventing ${s.stockoutsPrevented} stockout(s).${topRisk?` Highest risk: ${topRisk.facility} (${topRisk.medicine}, runs out in ${days(topRisk.runsOutInDays)}).`:''}`;
+}
+
+function showAskResult(question,answer,isAI){
+  const badge=document.getElementById('askMode');
+  badge.textContent=isAI?'AI mode':'Offline analyst mode';
+  badge.className='mode-badge'+(isAI?' ai':'');
+  const box=document.getElementById('askAnswer');
+  box.hidden=false;
+  box.textContent='';
+  const qLine=document.createElement('div');
+  const qBold=document.createElement('b');qBold.textContent='Q: ';
+  qLine.appendChild(qBold);qLine.appendChild(document.createTextNode(question));
+  const ansP=document.createElement('p');ansP.style.margin='6px 0 0';ansP.textContent=answer;
+  box.appendChild(qLine);box.appendChild(ansP);
+}
+
+// --- AI Action Agent ---
+function localActionPlan(ctx){
+  const actions=[];
+  const usedPairs=new Set();
+  const risks=ctx.stockoutWarnings.slice().sort((a,b)=>(a.runsOutInDays??999)-(b.runsOutInDays??999));
+
+  for(const item of risks){
+    if(actions.length>=5)break;
+    if(item.status==='OK')continue;
+    const t=ctx.suggestedTransfers.find(x=>x.type==='Prevent stockout'&&x.to===item.facility&&x.medicine===item.medicine);
+    const pair=`${item.facility}||${item.medicine}`;
+    if(t){
+      usedPairs.add(pair);
+      actions.push({
+        action:`Approve transfer of ${t.quantity} units from ${t.from} to ${t.to}`,
+        facility:item.facility,
+        medicine:item.medicine,
+        reason:`${item.facility} has ${item.stock} units (${item.dailyUse}/day) and runs out in ${days(item.runsOutInDays)} vs ${item.leadTimeDays}d lead time; transfer arrives in ${t.travelDays}d and extends cover to ${days(t.afterDays)}.`,
+        urgency:item.status==='Critical'?'High':'Medium',
+        risk_if_ignored:`Stockout in ${days(item.runsOutInDays)} before replenishment arrives in ${item.leadTimeDays} days.`,
+        transferKey:t.key
+      });
+    }else{
+      const b=ctx.purchasePlan.find(x=>x.facility===item.facility&&x.medicine===item.medicine);
+      if(b){
+        usedPairs.add(pair);
+        actions.push({
+          action:`Order ${b.unitsToOrder} units for ${b.facility}`,
+          facility:item.facility,
+          medicine:item.medicine,
+          reason:`${item.facility} runs out in ${days(item.runsOutInDays)} (${item.stock} units at ${item.dailyUse}/day). ${b.note} (lead time ${b.leadTimeDays} days).`,
+          urgency:item.status==='Critical'?'High':'Medium',
+          risk_if_ignored:`Unmet patient demand after ${days(item.runsOutInDays)}.`,
+          transferKey:null
+        });
+      }
+    }
+  }
+
+  const expSorted=ctx.expiryAlerts.slice().sort((a,b)=>b.unitsToExpire-a.unitsToExpire);
+  for(const e of expSorted){
+    if(actions.length>=5)break;
+    const t=ctx.suggestedTransfers.find(x=>x.type==='Avoid expiry'&&x.from===e.facility&&x.medicine===e.medicine);
+    if(t){
+      actions.push({
+        action:`Approve expiry-rescue transfer of ${t.quantity} units from ${t.from} to ${t.to}`,
+        facility:t.from,
+        medicine:e.medicine,
+        reason:`${t.from} has ${e.unitsToExpire} units projected to expire (earliest in ${e.earliestExpiryDays}d); transfer saves about ${t.savedUnits} units.`,
+        urgency:'Medium',
+        risk_if_ignored:`About ${t.savedUnits} units expire unused.`,
+        transferKey:t.key
+      });
+    }else{
+      actions.push({
+        action:`Prioritize earliest-expiry batch at ${e.facility}`,
+        facility:e.facility,
+        medicine:e.medicine,
+        reason:`${e.unitsToExpire} units projected to expire unused (earliest batch in ${e.earliestExpiryDays} days).`,
+        urgency:'Low',
+        risk_if_ignored:`Up to ${e.unitsToExpire} units lost to expiry waste.`,
+        transferKey:null
+      });
+    }
+  }
+
+  for(const b of ctx.purchasePlan){
+    if(actions.length>=5)break;
+    const pair=`${b.facility}||${b.medicine}`;
+    if(usedPairs.has(pair))continue;
+    usedPairs.add(pair);
+    actions.push({
+      action:`Order ${b.unitsToOrder} units for ${b.facility}`,
+      facility:b.facility,
+      medicine:b.medicine,
+      reason:`${b.note} to cover ${b.leadTimeDays}-day lead time plus 30-day review period.`,
+      urgency:b.note.includes('before delivery')?'High':'Medium',
+      risk_if_ignored:`Facility falls below safety cover during the ${b.leadTimeDays}-day delivery window.`,
+      transferKey:null
+    });
+  }
+
+  return actions.slice(0,5);
+}
+
+function renderAgentUI(){
+  const box=document.getElementById('agentPlan');
+  const appBox=document.getElementById('agentApproved');
+  if(!box||!appBox)return;
+  box.textContent='';
+  if(actionPlan.length===0){
+    const note=document.createElement('p');
+    note.className='muted';
+    note.textContent=approvedActions.length?'All generated actions have been reviewed.':'Click "Generate today\'s action plan" to view ranked recommendations.';
+    box.appendChild(note);
+  }else{
+    actionPlan.forEach((item,idx)=>{
+      const card=document.createElement('div');card.className='card';
+      const top=document.createElement('div');
+      const badge=document.createElement('span');
+      badge.className='urg urg-'+(item.urgency==='High'||item.urgency==='Medium'||item.urgency==='Low'?item.urgency:'Medium');
+      badge.textContent=item.urgency;
+      const title=document.createElement('strong');
+      title.textContent=`${item.action} — ${item.medicine} (${item.facility})`;
+      top.appendChild(badge);top.appendChild(title);
+
+      const reasonP=document.createElement('p');
+      reasonP.textContent=`Reason: ${item.reason}`;
+      const riskP=document.createElement('p');
+      riskP.style.marginTop='0';
+      const riskSmall=document.createElement('small');
+      riskSmall.textContent=`Risk if ignored: ${item.risk_if_ignored}`;
+      riskP.appendChild(riskSmall);
+
+      const btnYes=document.createElement('button');btnYes.type='button';btnYes.textContent='Approve';
+      btnYes.setAttribute('aria-label',`Approve action: ${item.action} for ${item.medicine} at ${item.facility}`);
+      const btnNo=document.createElement('button');btnNo.type='button';btnNo.className='alt';btnNo.textContent='Reject';
+      btnNo.setAttribute('aria-label',`Reject action: ${item.action} for ${item.medicine} at ${item.facility}`);
+
+      btnYes.onclick=()=>approveAgentAction(idx);
+      btnNo.onclick=()=>{actionPlan.splice(idx,1);renderAgentUI()};
+
+      card.appendChild(top);card.appendChild(reasonP);card.appendChild(riskP);
+      card.appendChild(btnYes);card.appendChild(btnNo);
+      box.appendChild(card);
+    });
+  }
+
+  appBox.textContent='';
+  if(approvedActions.length){
+    const h=document.createElement('h3');h.textContent='Approved actions';
+    const ul=document.createElement('ul');
+    approvedActions.forEach(txt=>{
+      const li=document.createElement('li');li.textContent=txt;ul.appendChild(li);
+    });
+    appBox.appendChild(h);appBox.appendChild(ul);
+  }
+}
+
+function approveAgentAction(idx){
+  const item=actionPlan[idx];
+  if(!item)return;
+  actionPlan.splice(idx,1);
+  const ts=new Date().toISOString();
+  const pending=plan().list;
+  const match=item.transferKey
+    ? pending.find(p=>p.key===item.transferKey)
+    : (/transfer/i.test(item.action)?pending.find(p=>MEDS[p.m][0]===item.medicine&&(FAC[p.to]===item.facility||FAC[p.from]===item.facility)):null);
+
+  if(match){
+    const medName=MEDS[match.m][0],fromFac=FAC[match.from],toFac=FAC[match.to];
+    const x=split(stock[match.m][match.from],match.q,match.t);
+    stock[match.m][match.from]=x.keep;stock[match.m][match.to].push(...x.move);
+    approved.push(`${ts} — ${match.q} ${medName}: ${fromFac} → ${toFac} (arrives in ${match.t} day(s))`);
+    auditLog.push({time:ts,type:match.type,medicine:medName,from:fromFac,to:toFac,units:match.q,status:'Approved'});
+    approvedActions.push(`${ts} — ${item.action} (${item.medicine}, ${item.facility}) [Transfer applied]`);
+    render();
+  }else{
+    auditLog.push({time:ts,type:'AI Action',medicine:item.medicine,from:'-',to:item.facility,units:'-',status:'Approved'});
+    approvedActions.push(`${ts} — ${item.action} (${item.medicine}, ${item.facility})`);
+    document.getElementById('downloadLogBtn').disabled=auditLog.length===0;
+    renderAgentUI();
+  }
+}
+
+async function generateActionPlan(){
+  const badge=document.getElementById('agentMode');
+  const box=document.getElementById('agentPlan');
+  box.textContent='Generating today\'s action plan...';
+  const setPlan=(list,isAI)=>{
+    badge.textContent=isAI?'AI mode':'Offline analyst mode';
+    badge.className='mode-badge'+(isAI?' ai':'');
+    actionPlan=list.slice(0,5);
+    renderAgentUI();
+  };
+
+  if(window.location.protocol==='file:'){
+    setPlan(localActionPlan(lastComputed),false);
+    return;
+  }
+
+  try{
+    const res=await fetch('/api/ask',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({mode:'plan',context:lastComputed})
+    });
+    if(!res.ok)throw new Error('Plan API unavailable');
+    const data=await res.json();
+    if(data&&Array.isArray(data.actions)&&data.actions.length){
+      setPlan(data.actions,true);
+      return;
+    }
+    throw new Error('Empty plan');
+  }catch(_){
+    setPlan(localActionPlan(lastComputed),false);
+  }
+}
+
+function csvCell(v){
+  const s=String(v??'');
+  return /[",\r\n]/.test(s)?`"${s.replace(/"/g,'""')}"`:s;
+}
+function downloadApprovedCSV(){
+  if(!auditLog.length)return;
+  const rows=['time,type,medicine,from,to,units,status'];
+  auditLog.forEach(r=>{
+    rows.push([r.time,r.type,r.medicine,r.from,r.to,r.units,r.status].map(csvCell).join(','));
+  });
+  const blob=new Blob([rows.join('\n')],{type:'text/csv;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='medbridge-approved-plan.csv';
+  document.body.appendChild(a);a.click();a.remove();
+  URL.revokeObjectURL(url);
+}
+
+async function askMedBridge(question){
+  const q=question.trim();
+  if(!q)return;
+  const box=document.getElementById('askAnswer');
+  box.hidden=false;
+  box.innerHTML=`<div><b>Q:</b> ${esc(q)}</div><p style="margin:6px 0 0">Analyzing current supply plan...</p>`;
+
+  if(window.location.protocol==='file:'){
+    showAskResult(q,localAnalyst(q,lastComputed),false);
+    return;
+  }
+
+  try{
+    const res=await fetch('/api/ask',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({question:q,context:lastComputed})
+    });
+    if(!res.ok)throw new Error('API unavailable');
+    const data=await res.json();
+    if(data&&typeof data.answer==='string'&&data.answer.trim()){
+      showAskResult(q,data.answer.trim(),true);
+      return;
+    }
+    throw new Error('Empty AI response');
+  }catch(_){
+    showAskResult(q,localAnalyst(q,lastComputed),false);
+  }
+}
+
+// --- Event wiring ---
+document.getElementById('mult').oninput=render;
+document.getElementById('delay').oninput=render;
+document.getElementById('scenDengue').onclick=()=>{
+  document.getElementById('mult').value=200;
+  render();
+};
+document.getElementById('scenDelay').onclick=()=>{
+  document.getElementById('delay').value=7;
+  render();
+};
+document.getElementById('scenNormal').onclick=()=>{
+  document.getElementById('mult').value=100;
+  document.getElementById('delay').value=0;
+  render();
+};
+document.getElementById('genPlanBtn').onclick=generateActionPlan;
+document.getElementById('downloadLogBtn').onclick=downloadApprovedCSV;
+document.getElementById('reset').onclick=()=>{
+  init();
+  document.getElementById('mult').value=100;
+  document.getElementById('delay').value=0;
+  render();
+};
+
+document.getElementById('useDemo').onclick=()=>{
+  FAC=DEMO_FAC.slice();
+  TRAVEL=DEMO_TRAVEL.map(r=>r.slice());
+  MEDS=JSON.parse(JSON.stringify(DEMO_MEDS));
+  isDemoData=true;
+  document.getElementById('csvFile').value='';
+  document.getElementById('dataNotice').textContent='Data is simulated';
+  document.getElementById('mult').value=100;
+  document.getElementById('delay').value=0;
+  setCsvStatus('Loaded simulated demo dataset.',false);
+  init();render();
+};
+
+document.getElementById('downloadCsv').onclick=()=>{
+  const blob=new Blob([buildSampleCSV()],{type:'text/csv;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='medbridge-sample.csv';
+  document.body.appendChild(a);a.click();a.remove();
+  URL.revokeObjectURL(url);
+};
+
+document.getElementById('csvFile').onchange=e=>{
+  const file=e.target.files&&e.target.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const info=loadCSVText(String(reader.result||''));
+      setCsvStatus(`Loaded ${file.name}: ${info.facilities} facilities, ${info.medicines} medicines (${info.rows} batch rows).`,false);
+    }catch(err){
+      setCsvStatus(err.message||'Could not read CSV file.',true);
+    }
+  };
+  reader.onerror=()=>setCsvStatus('Could not read the selected file.',true);
+  reader.readAsText(file);
+};
+
+document.getElementById('askForm').onsubmit=e=>{
+  e.preventDefault();
+  const input=document.getElementById('askInput');
+  askMedBridge(input.value);
+};
+document.querySelectorAll('.example-q').forEach(btn=>{
+  btn.onclick=()=>{
+    const q=btn.textContent;
+    document.getElementById('askInput').value=q;
+    askMedBridge(q);
+  };
+});
+
+init();render();
+</script>
+</body>
+</html>
