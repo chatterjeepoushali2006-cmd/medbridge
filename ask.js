@@ -47,7 +47,7 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ error: 'Question is required' });
   }
 
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent`;
+  const models = [process.env.GEMINI_MODEL || 'gemini-2.5-flash', 'gemini-2.5-flash-lite'];
   const userText = mode === 'plan'
     ? `Generate today's ranked action plan (max 5 actions) from this Computed Supply Data (JSON):\n${JSON.stringify(context)}`
     : `Question: ${question}\n\nComputed Supply Data (JSON):\n${JSON.stringify(context)}`;
@@ -56,27 +56,45 @@ module.exports = async function handler(req, res) {
     ? { temperature: 0.2, maxOutputTokens: 700, responseMimeType: 'application/json' }
     : { temperature: 0.2, maxOutputTokens: 250 };
 
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 12000);
 
   try {
-    const response = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-      signal: controller.signal,
-      body: JSON.stringify({
-        systemInstruction: {
-          parts: [{ text: mode === 'plan' ? PLAN_SYSTEM_PROMPT : ASK_SYSTEM_PROMPT }]
-        },
-        contents: [
-          {
-            role: 'user',
-            parts: [{ text: userText }]
-          }
-        ],
-        generationConfig
-      })
+    const payload = JSON.stringify({
+      systemInstruction: {
+        parts: [{ text: mode === 'plan' ? PLAN_SYSTEM_PROMPT : ASK_SYSTEM_PROMPT }]
+      },
+      contents: [
+        {
+          role: 'user',
+          parts: [{ text: userText }]
+        }
+      ],
+      generationConfig
     });
+
+    // Try the main model, then a backup model if Google is overloaded (503) or busy (429/5xx).
+    let response = null;
+    for (const model of models) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 4000);
+      try {
+        response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+          signal: controller.signal,
+          body: payload
+        });
+      } catch {
+        response = null;
+      } finally {
+        clearTimeout(timer);
+      }
+      if (response && response.ok) break;
+      const retryable = !response || response.status === 429 || response.status >= 500;
+      if (!retryable) break;
+    }
+    if (!response) {
+      return res.status(502).json({ error: 'Failed to reach Gemini API' });
+    }
 
     if (!response.ok) {
       return res.status(502).json({ error: `Gemini API returned ${response.status}` });
@@ -122,7 +140,5 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({ answer: raw, mode: 'ai' });
   } catch {
     return res.status(502).json({ error: 'Failed to reach Gemini API' });
-  } finally {
-    clearTimeout(timer);
   }
 };
