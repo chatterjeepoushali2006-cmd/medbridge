@@ -3,6 +3,7 @@ const ASK_SYSTEM_PROMPT = [
   'Answer ONLY using the exact numbers and facts supplied in the user prompt.',
   'Never invent, guess, estimate, or extrapolate any figures, facilities, medicines, or dates.',
   'If the supplied data does not answer the question, state that clearly.',
+  'Items with lifeSaving true are life-saving medicines: always treat them as highest priority and say so.',
   'Keep every answer concise, practical, and strictly under 120 words.'
 ].join(' ');
 
@@ -11,6 +12,7 @@ const PLAN_SYSTEM_PROMPT = [
   'Using ONLY the computed numbers in the supplied JSON, return a ranked list of at most 5 actions, most urgent first.',
   'Never invent, guess, or extrapolate any numbers, facilities, or medicines.',
   'Return valid JSON matching {"actions":[{"action":string,"facility":string,"medicine":string,"reason":string,"urgency":"High"|"Medium"|"Low","risk_if_ignored":string,"transferKey":string|null}]}.',
+  'Items with lifeSaving true are life-saving medicines and must be ranked first.',
   'If an action approves one of context.suggestedTransfers, set transferKey to that transfer\'s exact key string; otherwise set transferKey to null.'
 ].join(' ');
 
@@ -45,7 +47,7 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ error: 'Question is required' });
   }
 
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent`;
   const userText = mode === 'plan'
     ? `Generate today's ranked action plan (max 5 actions) from this Computed Supply Data (JSON):\n${JSON.stringify(context)}`
     : `Question: ${question}\n\nComputed Supply Data (JSON):\n${JSON.stringify(context)}`;
@@ -60,7 +62,7 @@ module.exports = async function handler(req, res) {
   try {
     const response = await fetch(endpoint, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
       signal: controller.signal,
       body: JSON.stringify({
         systemInstruction: {

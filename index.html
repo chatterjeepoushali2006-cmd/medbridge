@@ -7,34 +7,49 @@
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html,body{max-width:100%;overflow-x:hidden}
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f4f7f6;color:#132a25;line-height:1.45}
-header{background:#0f5c4d;color:#fff;padding:18px 16px}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f3f8f6;color:#112923;line-height:1.45}
+header{background:linear-gradient(135deg,#0d5c4b,#094438);color:#fff;padding:16px}
 .header-inner{max-width:1020px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
-.notice-pill{background:#ffffff24;border:1px solid #ffffff4d;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:12px}
+.logo-mark{width:38px;height:38px;border-radius:10px;background:#ffffff1f;border:1px solid #ffffff3d;display:grid;place-items:center;flex-shrink:0}
+.brand-sub{font-size:13px;color:#e0f2ed}
+.notice-pill{background:#ffffff24;border:1px solid #ffffff4d;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+.nav-wrap{background:#fff;border-bottom:1px solid #d5e4e0;position:sticky;top:0;z-index:20;box-shadow:0 1px 3px #0000000a}
+.tabbar{max-width:1020px;margin:0 auto;padding:8px 16px 0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+.tab-btn{background:transparent;color:#33524b;border:none;border-bottom:3px solid transparent;border-radius:8px 8px 0 0;padding:9px 13px;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer;flex-shrink:0}
+.tab-btn:hover{background:#eef6f3;color:#0d5c4b}
+.tab-btn[aria-selected="true"]{color:#0d5c4b;background:#eaf4f1;border-bottom-color:#0d5c4b}
 main{max-width:1020px;margin:0 auto;padding:16px}
-section{background:#fff;border-radius:10px;padding:16px;margin-bottom:16px;box-shadow:0 1px 3px #0001;border:1px solid #e1ebe8}
-h1{margin:0 0 4px;font-size:24px}
-h2{margin:0 0 10px;font-size:18px;color:#0f5c4d}
+.tabpanel[hidden]{display:none}
+section{background:#fff;border-radius:12px;padding:18px;margin-bottom:16px;box-shadow:0 1px 4px #0b332a0d;border:1px solid #d8e7e2}
+h1{margin:0 0 2px;font-size:22px;letter-spacing:-0.01em}
+h2{margin:0 0 10px;font-size:18px;color:#0d5c4b}
+h3{margin:14px 0 8px;font-size:15px;color:#112923}
 .summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
-.stat-card{background:#fff;border:1px solid #d5e4e0;border-radius:10px;padding:14px;box-shadow:0 1px 2px #0001}
-.stat-label{font-size:13px;color:#475e59;margin-bottom:4px}
-.stat-val{font-size:26px;font-weight:700;line-height:1.15;color:#132a25}
+.stat-card{background:#fff;border:1px solid #d5e4e0;border-radius:12px;padding:15px;box-shadow:0 1px 3px #0b332a0a}
+.stat-label{font-size:13px;color:#425d56;margin-bottom:4px;font-weight:500}
+.stat-val{font-size:26px;font-weight:700;line-height:1.15;color:#112923}
 .stat-val.red{color:#b3261e}
 .stat-val.amber{color:#8a5200}
 .stat-val.green{color:#146334}
-.controls-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;align-items:end}
+.controls-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;align-items:end}
 .control-box label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
-input[type="range"]{width:100%;accent-color:#0f5c4d;cursor:pointer}
+input[type="range"]{width:100%;accent-color:#0d5c4b;cursor:pointer}
+input[type="text"],input[type="search"],select{padding:8px 10px;border:1px solid #b8cdc7;border-radius:7px;font-size:14px;color:#112923;background:#fff}
+.filter-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.filter-row input{flex:1 1 200px;min-width:0}
+.filter-row select{flex:0 1 180px;max-width:100%}
 .btn-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
-button{padding:8px 14px;border-radius:6px;border:1px solid #0f5c4d;background:#0f5c4d;color:#fff;cursor:pointer;font-size:14px;font-weight:600}
-button:hover{background:#0b483c}
-button:focus-visible,input:focus-visible{outline:3px solid #0b6e99;outline-offset:2px}
-button.alt{background:#fff;color:#0f5c4d}
+button{padding:8px 14px;border-radius:7px;border:1px solid #0d5c4b;background:#0d5c4b;color:#fff;cursor:pointer;font-size:14px;font-weight:600}
+button:hover{background:#094538}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #0b6e99;outline-offset:2px}
+button.alt{background:#fff;color:#0d5c4b}
 button.alt:hover{background:#eef5f3}
+button.sm{padding:5px 10px;font-size:13px}
 button:disabled{opacity:.45;cursor:not-allowed}
-button:disabled:hover{background:#0f5c4d}
+button:disabled:hover{background:#0d5c4b}
 button.alt:disabled:hover{background:#fff}
-button.chip{background:#eef5f3;color:#0f5c4d;border-color:#c2dad4;font-weight:500;font-size:13px;padding:6px 11px;border-radius:999px}
+button.chip{background:#eef5f3;color:#0d5c4b;border-color:#c2dad4;font-weight:600;font-size:13px;padding:6px 12px;border-radius:999px}
 button.chip:hover{background:#dcece8}
 .urg{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px}
 .urg-High{background:#fdf2f2;color:#b3261e;border:1px solid #e6b8b5}
@@ -45,170 +60,310 @@ button.chip:hover{background:#dcece8}
 .cover-meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;flex-wrap:wrap}
 .bar-track{width:100%;height:12px;background:#e7efed;border-radius:999px;overflow:hidden}
 .bar-fill{height:100%;border-radius:999px}
-.bar-red{background:#b3261e}.bar-amber{background:#b86b00}.bar-green{background:#1b7a43}
+.bar-red{background:#b3261e}.bar-amber{background:#b86b00}.bar-green{background:#1b7a43}.bar-need{background:#6e8882}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .scroll{overflow-x:auto;max-width:100%}
 table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{text-align:left;padding:8px 7px;border-bottom:1px solid #e3ebe9;vertical-align:top}
-th{color:#354d48;font-weight:600;background:#f8fbfa}
+th,td{text-align:left;padding:8px 7px;border-bottom:1px solid #e3ebe9;vertical-align:middle}
+th{color:#2e4842;font-weight:600;background:#f7fbf9}
 .red{color:#b3261e;font-weight:700}.amber{color:#8a5200;font-weight:700}.green{color:#146334;font-weight:700}
-.card{border:1px solid #cfdedb;border-radius:8px;padding:12px;margin:10px 0;background:#fcfefe}
+.card{border:1px solid #cfdedb;border-radius:10px;padding:13px;margin:10px 0;background:#fcfefe}
 .card p{margin:6px 0 10px}
-small,.muted{color:#4d635e;font-size:13px}
+.card-highlight{border-color:#0d5c4b;box-shadow:0 0 0 2px #0d5c4b33}
+small,.muted{color:#4a635d;font-size:13px}
 .alert-err{background:#fdf2f2;border:1px solid #e6b8b5;color:#8c1d18;border-radius:8px;padding:10px 12px;margin-top:10px;font-size:14px}
 .alert-ok{background:#eef7f1;border:1px solid #b7dec5;color:#14572d;border-radius:8px;padding:10px 12px;margin-top:10px;font-size:14px}
 .ask-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
-.mode-badge{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#eef5f3;color:#0f5c4d;border:1px solid #c2dad4}
+.mode-badge{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#eef5f3;color:#0d5c4b;border:1px solid #c2dad4}
 .mode-badge.ai{background:#e7f3fe;color:#0b5394;border-color:#b3d7fb}
 .ask-form{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.ask-form input[type="text"]{flex:1 1 220px;min-width:0;padding:9px 11px;border:1px solid #b9cdc8;border-radius:6px;font-size:14px;color:#132a25}
+.ask-form input[type="text"]{flex:1 1 220px;min-width:0;padding:9px 11px}
 .ask-answer{margin-top:12px;background:#f7faf9;border:1px solid #d5e4e0;border-radius:8px;padding:12px;font-size:14px}
 .how-list{margin:8px 0 0;padding-left:18px;font-size:14px}
 .how-list li{margin-bottom:5px}
 .file-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 input[type="file"]{font-size:13px;max-width:100%}
+.chart-wrap{margin-top:10px;background:#fbfefd;border:1px solid #ddebe7;border-radius:10px;padding:12px}
+.chart-wrap svg{display:block;width:100%;height:auto;max-width:100%}
+.ss-item{border-bottom:1px solid #e7efed;padding:10px 0}
+.ss-item:last-child{border-bottom:none;padding-bottom:0}
+.ss-bars{display:grid;gap:5px;margin:6px 0}
+.ss-bar-row{display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:center;font-size:12px}
+.badge-life{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:#fdecec;color:#9c1c14;border:1px solid #e6b8b5;margin-left:6px;vertical-align:middle;white-space:nowrap}
+.impact-table td:first-child{font-weight:600}
+.impact-good{color:#146334;font-weight:700}
+.health-score{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.health-num{font-size:30px;font-weight:700;line-height:1.1}
+.health-list{margin:8px 0 0;padding-left:18px;font-size:14px}
+.health-list li{margin-bottom:4px}
+.share-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+a.wa-link{display:inline-block;padding:5px 10px;font-size:13px;font-weight:600;border:1px solid #0d5c4b;border-radius:7px;color:#0d5c4b;text-decoration:none;background:#fff}
+a.wa-link:hover{background:#eef5f3}
+a.wa-link:focus-visible{outline:3px solid #0b6e99;outline-offset:2px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#112923;color:#fff;padding:9px 16px;border-radius:999px;font-size:14px;z-index:50;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
 @media (max-width:600px){
   header{padding:14px 12px}
+  .tabbar{padding:6px 12px 0}
   main{padding:12px}
-  section{padding:13px}
-  h1{font-size:21px}
+  section{padding:14px}
+  h1{font-size:20px}
   .stat-val{font-size:22px}
+  .ss-bar-row{grid-template-columns:1fr;gap:3px}
 }
 </style>
 </head>
 <body>
 <header>
   <div class="header-inner">
-    <div>
-      <h1>MedBridge</h1>
-      <div>AI-powered medicine supply &amp; redistribution intelligence</div>
+    <div class="brand">
+      <div class="logo-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6V4z" fill="#ffffff"/>
+          <path d="M3 19c4-3 14-3 18 0" stroke="#9be3cf" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1>MedBridge</h1>
+        <div class="brand-sub">Medicine supply &amp; redistribution intelligence</div>
+      </div>
     </div>
     <div class="notice-pill" id="dataNotice" role="status">Data is simulated</div>
   </div>
 </header>
 
+<nav class="nav-wrap" aria-label="Dashboard sections">
+  <div class="tabbar" role="tablist" aria-label="MedBridge views">
+    <button type="button" class="tab-btn" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" tabindex="0" data-tab="overview">Overview</button>
+    <button type="button" class="tab-btn" role="tab" id="tab-stockouts" aria-controls="panel-stockouts" aria-selected="false" tabindex="-1" data-tab="stockouts">Stockouts</button>
+    <button type="button" class="tab-btn" role="tab" id="tab-demand" aria-controls="panel-demand" aria-selected="false" tabindex="-1" data-tab="demand">Demand</button>
+    <button type="button" class="tab-btn" role="tab" id="tab-surplus" aria-controls="panel-surplus" aria-selected="false" tabindex="-1" data-tab="surplus">Surplus and Shortage</button>
+    <button type="button" class="tab-btn" role="tab" id="tab-expiry" aria-controls="panel-expiry" aria-selected="false" tabindex="-1" data-tab="expiry">Expiry</button>
+    <button type="button" class="tab-btn" role="tab" id="tab-transfers" aria-controls="panel-transfers" aria-selected="false" tabindex="-1" data-tab="transfers">Transfers</button>
+    <button type="button" class="tab-btn" role="tab" id="tab-purchasing" aria-controls="panel-purchasing" aria-selected="false" tabindex="-1" data-tab="purchasing">Purchasing</button>
+    <button type="button" class="tab-btn" role="tab" id="tab-ai" aria-controls="panel-ai" aria-selected="false" tabindex="-1" data-tab="ai">AI</button>
+  </div>
+</nav>
+
 <main>
-  <div class="summary-grid" aria-label="Supply summary metrics">
-    <div class="stat-card">
-      <div class="stat-label">Critical items</div>
-      <div class="stat-val red" id="sumCritical">0</div>
+  <!-- OVERVIEW TAB -->
+  <div id="panel-overview" class="tabpanel" role="tabpanel" aria-labelledby="tab-overview">
+    <div class="summary-grid" aria-label="Supply summary metrics">
+      <div class="stat-card">
+        <div class="stat-label">Critical items</div>
+        <div class="stat-val red" id="sumCritical">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Units at risk of expiry</div>
+        <div class="stat-val amber" id="sumExpiry">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Transfers pending</div>
+        <div class="stat-val" id="sumTransfers">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Stockouts prevented if approved</div>
+        <div class="stat-val green" id="sumPrevented">0</div>
+      </div>
     </div>
-    <div class="stat-card">
-      <div class="stat-label">Units at risk of expiry</div>
-      <div class="stat-val amber" id="sumExpiry">0</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">Transfers pending</div>
-      <div class="stat-val" id="sumTransfers">0</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">Stockouts prevented if approved</div>
-      <div class="stat-val green" id="sumPrevented">0</div>
-    </div>
+
+    <section aria-labelledby="impactHeading">
+      <h2 id="impactHeading">Impact: the cost of doing nothing</h2>
+      <div class="scroll" id="impactBody"></div>
+      <small>Simulated data. Estimates use existing stock and the arrival time of suggested transfers only. No new orders are assumed to arrive within each item's supplier lead time.</small>
+    </section>
+
+    <section aria-labelledby="healthHeading">
+      <h2 id="healthHeading">Data health</h2>
+      <div id="healthBody"></div>
+    </section>
+
+    <section aria-labelledby="simHeading">
+      <h2 id="simHeading">What-if scenarios</h2>
+      <div class="controls-grid">
+        <div class="control-box">
+          <label for="mult">Demand level: <b id="mv">100%</b></label>
+          <input id="mult" type="range" min="50" max="250" step="10" value="100">
+        </div>
+        <div class="control-box">
+          <label for="delay">Supplier delay: <b id="dv">+0 days</b></label>
+          <input id="delay" type="range" min="0" max="10" step="1" value="0">
+        </div>
+      </div>
+      <div class="btn-row" aria-label="Preset scenarios">
+        <button type="button" class="chip" id="scenDengue">Dengue outbreak</button>
+        <button type="button" class="chip" id="scenDelay">Supplier delay</button>
+        <button type="button" class="chip" id="scenNormal">Normal</button>
+        <button type="button" class="alt" id="reset" aria-label="Reset sliders and transfer decisions">Reset simulation</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="coverHeading">
+      <h2 id="coverHeading">Days of cover</h2>
+      <small>Sorted most urgent first (bar scale 0–60+ days; red = Critical, amber = Watch, green = OK).</small>
+      <div id="coverBars" class="cover-list"></div>
+    </section>
+
+    <section aria-labelledby="dataHeading">
+      <h2 id="dataHeading">Supply data (CSV upload or demo)</h2>
+      <div class="file-row">
+        <label for="csvFile" style="font-size:14px;font-weight:600">Upload CSV:</label>
+        <input type="file" id="csvFile" accept=".csv,text/csv" aria-label="Upload medicine stock CSV file">
+      </div>
+      <div class="btn-row">
+        <button type="button" class="alt" id="downloadCsv">Download sample CSV</button>
+        <button type="button" class="alt" id="useDemo">Use demo data</button>
+      </div>
+      <small>Required columns: <code>facility, medicine, daily_use, units, days_to_expiry, lead_time_days</code> (multiple batch rows allowed; 1-day travel assumed between different facilities). Optional column: <code>critical</code> (yes/no) marks life-saving medicines. Usage history is generated from <code>daily_use</code> because a CSV has none.</small>
+      <div id="csvStatus" role="status" aria-live="polite"></div>
+    </section>
+
+    <section aria-labelledby="howHeading">
+      <h2 id="howHeading">How it decides</h2>
+      <ul class="how-list">
+        <li><b>Demand forecast:</b> weights recent 14-day consumption (60%) more than the 90-day average (40%), then scales by the demand slider.</li>
+        <li><b>Expiry-first simulation:</b> simulates day-by-day consumption over 365 days using earliest-expiry batches first (FEFO) to find exact stockout and waste dates.</li>
+        <li><b>Safe transfers:</b> only suggests transfers where the sender stays covered for <i>supplier lead time + supplier delay + 7 safety days</i> and the receiver can use the stock before it expires (after travel).</li>
+        <li><b>Purchase plan:</b> orders enough for <i>effective lead time + 30 review days</i> minus usable stock whenever a facility is in Watch or Critical status.</li>
+        <li><b>Life-saving medicines</b> (for example insulin) are flagged and ranked first in warnings, the action plan and the offline analyst.</li>
+        <li><b>Impact</b> compares doing nothing with approving every suggested transfer, counting only existing stock until a new order could arrive.</li>
+      </ul>
+      <p style="margin:10px 0 0"><small><b>Notice:</b> Built-in figures are simulated for demonstration. Verify physical counts and clinical urgency before dispatching stock.</small></p>
+    </section>
   </div>
 
-  <section aria-labelledby="askHeading">
-    <div class="ask-head">
-      <h2 id="askHeading" style="margin:0">Ask MedBridge</h2>
-      <span class="mode-badge" id="askMode" role="status" aria-live="polite">Offline analyst mode</span>
-    </div>
-    <small>Ask about risks, priorities, transfers, or expiry based on the current numbers.</small>
-    <div class="btn-row" aria-label="Example questions">
-      <button type="button" class="chip example-q">Which facility is most at risk and why?</button>
-      <button type="button" class="chip example-q">What should I do first today?</button>
-      <button type="button" class="chip example-q">Why is this transfer recommended?</button>
-      <button type="button" class="chip example-q">What will expire unused?</button>
-    </div>
-    <form class="ask-form" id="askForm">
-      <label for="askInput" style="position:absolute;left:-9999px">Ask a supply question</label>
-      <input type="text" id="askInput" placeholder="Ask a question about current stockouts, transfers, or orders..." autocomplete="off">
-      <button type="submit" id="askBtn">Ask</button>
-    </form>
-    <div id="askAnswer" class="ask-answer" hidden aria-live="polite"></div>
-  </section>
-
-  <section aria-labelledby="agentHeading">
-    <div class="ask-head">
-      <h2 id="agentHeading" style="margin:0">AI Action Agent</h2>
-      <span class="mode-badge" id="agentMode" role="status" aria-live="polite">Offline analyst mode</span>
-    </div>
-    <small>Generate a ranked plan of up to 5 actions. Nothing is applied without staff approval.</small>
-    <div class="btn-row">
-      <button type="button" id="genPlanBtn">Generate today's action plan</button>
-    </div>
-    <div id="agentPlan" aria-live="polite"></div>
-    <div id="agentApproved"></div>
-  </section>
-
-  <section aria-labelledby="simHeading">
-    <h2 id="simHeading">What-if scenarios</h2>
-    <div class="controls-grid">
-      <div class="control-box">
-        <label for="mult">Demand level: <b id="mv">100%</b></label>
-        <input id="mult" type="range" min="50" max="250" step="10" value="100">
+  <!-- STOCKOUTS TAB -->
+  <div id="panel-stockouts" class="tabpanel" role="tabpanel" aria-labelledby="tab-stockouts" hidden>
+    <section aria-labelledby="stockoutsHeading">
+      <h2 id="stockoutsHeading">1. Stockout warnings</h2>
+      <div class="filter-row">
+        <label for="riskSearch" class="sr-only">Search facility or medicine</label>
+        <input type="search" id="riskSearch" placeholder="Search facility or medicine..." aria-label="Search stockout table">
+        <label for="riskFilter" class="sr-only">Filter by risk status</label>
+        <select id="riskFilter" aria-label="Filter by risk status">
+          <option value="All">All statuses</option>
+          <option value="Critical">Critical</option>
+          <option value="Watch">Watch</option>
+          <option value="OK">OK</option>
+        </select>
       </div>
-      <div class="control-box">
-        <label for="delay">Supplier delay: <b id="dv">+0 days</b></label>
-        <input id="delay" type="range" min="0" max="10" step="1" value="0">
+      <div class="scroll" id="risk"></div>
+      <p style="margin:8px 0 0"><small>Forecast confidence: Low if daily usage varies heavily (SD &gt; 40% of mean) or usage is zero; Medium if 25%–40%; High otherwise.</small></p>
+    </section>
+
+    <section aria-labelledby="projHeading">
+      <h2 id="projHeading">Stock projection (next 60 days)</h2>
+      <div class="controls-grid">
+        <div class="control-box">
+          <label for="projFac">Facility</label>
+          <select id="projFac"></select>
+        </div>
+        <div class="control-box">
+          <label for="projMed">Medicine</label>
+          <select id="projMed"></select>
+        </div>
       </div>
-    </div>
-    <div class="btn-row" aria-label="Preset scenarios">
-      <button type="button" class="chip" id="scenDengue">Dengue outbreak</button>
-      <button type="button" class="chip" id="scenDelay">Supplier delay</button>
-      <button type="button" class="chip" id="scenNormal">Normal</button>
-      <button type="button" class="alt" id="reset" aria-label="Reset sliders and transfer decisions">Reset simulation</button>
-    </div>
-  </section>
+      <div class="chart-wrap" id="projChartWrap"></div>
+      <p id="projSummary" style="margin:10px 0 0;font-size:14px"></p>
+    </section>
+  </div>
 
-  <section aria-labelledby="dataHeading">
-    <h2 id="dataHeading">Supply data (CSV upload or demo)</h2>
-    <div class="file-row">
-      <label for="csvFile" style="font-size:14px;font-weight:600">Upload CSV:</label>
-      <input type="file" id="csvFile" accept=".csv,text/csv" aria-label="Upload medicine stock CSV file">
-    </div>
-    <div class="btn-row">
-      <button type="button" class="alt" id="downloadCsv">Download sample CSV</button>
-      <button type="button" class="alt" id="useDemo">Use demo data</button>
-    </div>
-    <small>Required columns: <code>facility, medicine, daily_use, units, days_to_expiry, lead_time_days</code> (multiple batch rows allowed; 1-day travel assumed between different facilities).</small>
-    <div id="csvStatus" role="status" aria-live="polite"></div>
-  </section>
+  <!-- DEMAND TAB -->
+  <div id="panel-demand" class="tabpanel" role="tabpanel" aria-labelledby="tab-demand" hidden>
+    <section aria-labelledby="demandHeading">
+      <h2 id="demandHeading">90-day daily usage &amp; forecast</h2>
+      <div class="controls-grid">
+        <div class="control-box">
+          <label for="demFac">Facility</label>
+          <select id="demFac"></select>
+        </div>
+        <div class="control-box">
+          <label for="demMed">Medicine</label>
+          <select id="demMed"></select>
+        </div>
+      </div>
+      <div class="chart-wrap" id="demChartWrap"></div>
+      <p id="demSummary" style="margin:10px 0 0;font-size:14px"></p>
+      <p style="margin:6px 0 0"><small>Forecast weights the most recent 14 days (60%) higher than the full 90-day average (40%), then multiplies by the demand slider.</small></p>
+    </section>
+  </div>
 
-  <section aria-labelledby="coverHeading">
-    <h2 id="coverHeading">Days of cover</h2>
-    <small>Sorted most urgent first (bar scale 0–60+ days; red = Critical, amber = Watch, green = OK).</small>
-    <div id="coverBars" class="cover-list"></div>
-  </section>
+  <!-- SURPLUS AND SHORTAGE TAB -->
+  <div id="panel-surplus" class="tabpanel" role="tabpanel" aria-labelledby="tab-surplus" hidden>
+    <section aria-labelledby="surplusHeading">
+      <h2 id="surplusHeading">Surplus and shortage by medicine</h2>
+      <small>Compares units on hand against units needed for supplier lead time + 7 safety days.</small>
+      <div id="surplusList" style="margin-top:12px"></div>
+    </section>
+  </div>
 
-  <section>
-    <h2>1. Stockout warnings</h2>
-    <div class="scroll" id="risk"></div>
-    <p style="margin:8px 0 0"><small>Forecast confidence: Low if daily usage varies heavily (SD &gt; 40% of mean) or usage is zero; Medium if 25%–40%; High otherwise.</small></p>
-  </section>
-  <section><h2>2. Expiry alerts</h2><div class="scroll" id="expiry"></div></section>
-  <section>
-    <h2>3. Suggested transfers</h2>
-    <small>Needs approval by authorised staff.</small>
-    <div id="transfers"></div>
-    <div class="btn-row">
-      <button type="button" class="alt" id="downloadLogBtn" disabled>Download approved plan (CSV)</button>
-    </div>
-    <div id="log"></div>
-  </section>
-  <section><h2>4. Purchase plan</h2><div class="scroll" id="buy"></div></section>
+  <!-- EXPIRY TAB -->
+  <div id="panel-expiry" class="tabpanel" role="tabpanel" aria-labelledby="tab-expiry" hidden>
+    <section aria-labelledby="expiryHeading">
+      <h2 id="expiryHeading">2. Expiry alerts</h2>
+      <div class="scroll" id="expiry"></div>
+    </section>
+  </div>
 
-  <section aria-labelledby="howHeading">
-    <h2 id="howHeading">How it decides</h2>
-    <ul class="how-list">
-      <li><b>Demand forecast:</b> weights recent 14-day consumption (60%) more than the 90-day average (40%), then scales by the demand slider.</li>
-      <li><b>Expiry-first simulation:</b> simulates day-by-day consumption over 365 days using earliest-expiry batches first (FEFO) to find exact stockout and waste dates.</li>
-      <li><b>Safe transfers:</b> only suggests transfers where the sender stays covered for <i>supplier lead time + supplier delay + 7 safety days</i> and the receiver can use the stock before it expires (after travel).</li>
-      <li><b>Purchase plan:</b> orders enough for <i>effective lead time + 30 review days</i> minus usable stock whenever a facility is in Watch or Critical status.</li>
-    </ul>
-    <p style="margin:10px 0 0"><small><b>Notice:</b> Built-in figures are simulated for demonstration. Verify physical counts and clinical urgency before dispatching stock.</small></p>
-  </section>
+  <!-- TRANSFERS TAB -->
+  <div id="panel-transfers" class="tabpanel" role="tabpanel" aria-labelledby="tab-transfers" hidden>
+    <section aria-labelledby="transfersHeading">
+      <h2 id="transfersHeading">3. Suggested transfers</h2>
+      <small>Needs approval by authorised staff.</small>
+      <div id="transfers"></div>
+      <div class="btn-row">
+        <button type="button" class="alt" id="downloadLogBtn" disabled>Download approved plan (CSV)</button>
+      </div>
+      <div id="log"></div>
+    </section>
+  </div>
+
+  <!-- PURCHASING TAB -->
+  <div id="panel-purchasing" class="tabpanel" role="tabpanel" aria-labelledby="tab-purchasing" hidden>
+    <section aria-labelledby="buyHeading">
+      <h2 id="buyHeading">4. Purchase plan</h2>
+      <div class="scroll" id="buy"></div>
+    </section>
+  </div>
+
+  <!-- AI TAB -->
+  <div id="panel-ai" class="tabpanel" role="tabpanel" aria-labelledby="tab-ai" hidden>
+    <section aria-labelledby="askHeading">
+      <div class="ask-head">
+        <h2 id="askHeading" style="margin:0">Ask MedBridge</h2>
+        <span class="mode-badge" id="askMode" role="status" aria-live="polite">Offline analyst mode</span>
+      </div>
+      <small>Ask about risks, priorities, transfers, or expiry based on the current numbers.</small>
+      <div class="btn-row" aria-label="Example questions">
+        <button type="button" class="chip example-q">Which facility is most at risk and why?</button>
+        <button type="button" class="chip example-q">What should I do first today?</button>
+        <button type="button" class="chip example-q">Why is this transfer recommended?</button>
+        <button type="button" class="chip example-q">What will expire unused?</button>
+      </div>
+      <form class="ask-form" id="askForm">
+        <label for="askInput" class="sr-only">Ask a supply question</label>
+        <input type="text" id="askInput" placeholder="Ask a question about current stockouts, transfers, or orders..." autocomplete="off">
+        <button type="submit" id="askBtn">Ask</button>
+      </form>
+      <div id="askAnswer" class="ask-answer" hidden aria-live="polite"></div>
+    </section>
+
+    <section aria-labelledby="agentHeading">
+      <div class="ask-head">
+        <h2 id="agentHeading" style="margin:0">AI Action Agent</h2>
+        <span class="mode-badge" id="agentMode" role="status" aria-live="polite">Offline analyst mode</span>
+      </div>
+      <small>Generate a ranked plan of up to 5 actions. Nothing is applied without staff approval.</small>
+      <div class="btn-row">
+        <button type="button" id="genPlanBtn">Generate today's action plan</button>
+      </div>
+      <div id="agentPlan" aria-live="polite"></div>
+      <div id="agentApproved"></div>
+    </section>
+  </div>
 </main>
 
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
 const DEMO_FAC=['Facility A','Facility B','Facility C'];
 const DEMO_TRAVEL=[[0,1,2],[1,0,1],[2,1,0]]; // days between facilities
@@ -217,7 +372,8 @@ const DEMO_MEDS=[
  ['Paracetamol 500mg',10,[[12,[[48,200]]],[10,[[400,45],[600,300]]],[6,[[130,150]]]]],
  ['ORS sachets',7,[[5,[[220,300]]],[8,[[30,120]]],[4,[[260,40]]]]],
  ['Amoxicillin 250mg',14,[[6,[[300,25]]],[15,[[90,200]]],[9,[[250,250]]]]],
- ['Metformin 500mg',12,[[9,[[400,365]]],[7,[[250,280]]],[11,[[55,200]]]]]
+ ['Metformin 500mg',12,[[9,[[400,365]]],[7,[[250,280]]],[11,[[55,200]]]]],
+ ['Insulin injection',12,[[4,[[30,90]]],[3,[[220,150]]],[2,[[40,100]]]],true]
 ];
 
 let FAC=DEMO_FAC.slice();
@@ -232,11 +388,12 @@ function history(avg,seed){
   return Array.from({length:90},()=>{s=(s*16807)%2147483647;return Math.max(0,Math.round(avg*(0.75+0.5*s/2147483647)))});
 }
 const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
-let stock,hist,approved,rejected,lastComputed=null,auditLog=[],actionPlan=[],approvedActions=[];
+let stock,hist,approved,rejected,lastComputed=null,auditLog=[],actionPlan=[],approvedActions=[],currentRiskRows=[];
+let highlightTransferKey=null;
 function init(){
   stock=MEDS.map(m=>m[2].map(f=>f[1].map(b=>({q:b[0],exp:b[1],from:0}))));
   hist=MEDS.map((m,i)=>m[2].map((f,j)=>history(f[0],1000+i*37+j*101)));
-  approved=[];rejected=new Set();auditLog=[];actionPlan=[];approvedActions=[];
+  approved=[];rejected=new Set();auditLog=[];actionPlan=[];approvedActions=[];highlightTransferKey=null;
 }
 const mult=()=>Number(document.getElementById('mult').value)/100;
 const delay=()=>Number(document.getElementById('delay').value);
@@ -246,7 +403,7 @@ const rate=(m,f)=>(0.6*mean(hist[m][f].slice(-14))+0.4*mean(hist[m][f]))*mult();
 // day-by-day simulation, using the earliest-expiry stock first
 function sim(batches,r,days){
   const b=batches.map(x=>({...x})).sort((x,y)=>x.exp-y.exp);
-  let out=null,wasted=0,unmet=0;
+  let out=null,wasted=0,unmet=0,shortDays=0;
   for(let d=0;d<days;d++){
     let need=r;
     for(const x of b){
@@ -254,9 +411,9 @@ function sim(batches,r,days){
       if(d>=x.exp){wasted+=x.q;x.q=0;continue}
       const use=Math.min(x.q,need);x.q-=use;need-=use;
     }
-    if(need>1e-9){unmet+=need;if(out===null)out=d}
+    if(need>1e-9){unmet+=need;shortDays++;if(out===null)out=d}
   }
-  return {out,wasted:Math.round(wasted),unmet};
+  return {out,wasted:Math.round(wasted),unmet,shortDays};
 }
 const total=b=>b.reduce((s,x)=>s+x.q,0);
 // take q units from the donor, earliest expiry first, that survive the journey
@@ -276,13 +433,17 @@ function plan(){
     // largest safe quantity from -> to, up to "want"
     const best=(from,to,want)=>{
       const t=TRAVEL[from][to],base=sim(s[m][to],rate(m,to),YEAR).wasted;
-      for(let q=Math.min(want,Math.floor(total(s[m][from])));q>0;q--){
+      // largest quantity that passes every safety check (binary search keeps large CSVs fast)
+      const ok=q=>{
         const p=split(s[m][from],q,t);
-        if(total(p.move)<q)continue;
-        if(sim(p.keep,rate(m,from),cover).unmet>0)continue;   // sender stays safe
-        if(sim([...s[m][to],...p.move],rate(m,to),YEAR).wasted>base)continue; // usable before expiry
+        if(total(p.move)<q)return null;
+        if(sim(p.keep,rate(m,from),cover).unmet>0)return null;   // sender stays safe
+        if(sim([...s[m][to],...p.move],rate(m,to),YEAR).wasted>base)return null; // usable before expiry
         return {q,p,t};
-      }
+      };
+      let lo=0,hi=Math.min(want,Math.floor(total(s[m][from]))),res=null;
+      while(lo<hi){const mid=Math.ceil((lo+hi)/2),r=ok(mid);if(r){res=r;lo=mid}else hi=mid-1}
+      return res;
     };
     const apply=(from,to,r,type)=>{
       const key=[m,from,to].join('-');
@@ -310,6 +471,7 @@ function plan(){
       const r=best(from,to,waste);if(r&&r.q>=10)apply(from,to,r,'Avoid expiry');
     }));
   });
+  out.sort((a,b)=>(MEDS[b.m][3]?1:0)-(MEDS[a.m][3]?1:0)); // life-saving medicines first
   return {list:out,afterStock:s};
 }
 
@@ -336,7 +498,7 @@ function render(){
   let criticalCount=0,expiryRiskUnits=0;
 
   MEDS.forEach(([name,baseLead],m)=>FAC.forEach((fac,f)=>{
-    const lead=baseLead+dVal;
+    const lead=baseLead+dVal,life=!!MEDS[m][3];
     const r=rate(m,f),have=total(stock[m][f]);
     if(!isDemoData&&have===0&&r===0)return;
     const res=sim(stock[m][f],r,YEAR);
@@ -345,30 +507,38 @@ function render(){
     if(level[1]==='Critical')criticalCount++;
     expiryRiskUnits+=res.wasted;
     risk.push({o:res.out??999,row:[esc(fac),esc(name),Math.round(have),r.toFixed(1),`<span class="${conf==='Low'?'red':conf==='Medium'?'amber':'green'}">${conf}</span>`,days(res.out),`<span class="${level[0]}">${level[1]}</span>`]});
-    riskData.push({facility:fac,medicine:name,stock:Math.round(have),dailyUse:Number(r.toFixed(1)),confidence:conf,runsOutInDays:res.out,leadTimeDays:lead,status:level[1]});
-    coverItems.push({o:res.out??999,fac,name,out:res.out,color:level[0],status:level[1]});
+    riskData.push({facility:fac,medicine:name,stock:Math.round(have),dailyUse:Number(r.toFixed(1)),confidence:conf,runsOutInDays:res.out,leadTimeDays:lead,status:level[1],lifeSaving:life});
+    coverItems.push({o:res.out??999,fac,name,out:res.out,color:level[0],status:level[1],life});
     if(res.wasted>0){
       const validExp=stock[m][f].filter(x=>x.q>0).map(x=>x.exp);
       const first=validExp.length?Math.min(...validExp):0;
-      exp.push([esc(fac),esc(name),res.wasted,first+' days','Use earliest batch first; see transfers']);
-      expData.push({facility:fac,medicine:name,unitsToExpire:res.wasted,earliestExpiryDays:first});
+      exp.push([esc(fac),esc(name)+lifeBadge(life),res.wasted,first+' days','Use earliest batch first; see transfers']);
+      expData.push({facility:fac,medicine:name,unitsToExpire:res.wasted,earliestExpiryDays:first,lifeSaving:life});
     }
     if(level[1]!=='OK'){
       const q=Math.ceil(r*(lead+REVIEW)-(have-res.wasted));
       if(q>0){
         const note=res.out<lead?'Order now; stock ends before delivery':'Order now';
-        buy.push([esc(fac),esc(name),q,lead+' days',note]);
-        buyData.push({facility:fac,medicine:name,unitsToOrder:q,leadTimeDays:lead,note});
+        buyData.push({facility:fac,medicine:name,unitsToOrder:q,leadTimeDays:lead,note,lifeSaving:life});
       }
     }
   }));
 
-  risk.sort((a,b)=>a.o-b.o);
-  coverItems.sort((a,b)=>a.o-b.o);
-  riskData.sort((a,b)=>(a.runsOutInDays??999)-(b.runsOutInDays??999));
-  document.getElementById('risk').innerHTML=table(['Facility','Medicine','Stock','Daily use','Confidence','Runs out in','Status'],risk.map(x=>x.row));
+  // life-saving medicines that need attention are ranked first, then by days until stockout
+  const lr=(life,status,out)=>[(life&&status!=='OK')?0:1,out??999];
+  const cmp2=(x,y)=>x[0]-y[0]||x[1]-y[1];
+  coverItems.sort((a,b)=>cmp2(lr(a.life,a.status,a.out),lr(b.life,b.status,b.out)));
+  riskData.sort((a,b)=>cmp2(lr(a.lifeSaving,a.status,a.runsOutInDays),lr(b.lifeSaving,b.status,b.runsOutInDays)));
+  buyData.sort((a,b)=>(b.lifeSaving?1:0)-(a.lifeSaving?1:0)||(a.note.includes('before delivery')?0:1)-(b.note.includes('before delivery')?0:1));
+  currentRiskRows=riskData;
+  renderRiskTable();
   document.getElementById('expiry').innerHTML=table(['Facility','Medicine','Units likely to expire','Earliest expiry','Action'],exp);
-  document.getElementById('buy').innerHTML=table(['Facility','Medicine','Units to order','Lead time','Note'],buy);
+  document.getElementById('buy').innerHTML=table(['Facility','Medicine','Units to order','Lead time','Note','Share'],
+    buyData.map((b,i)=>[esc(b.facility),esc(b.medicine)+lifeBadge(b.lifeSaving),b.unitsToOrder,b.leadTimeDays+' days',esc(b.note),shareCell(i,b)]));
+
+  syncChartSelects();
+  renderProjectionChart();
+  renderDemandChart();
 
   const coverBox=document.getElementById('coverBars');
   coverBox.textContent='';
@@ -376,6 +546,7 @@ function render(){
     const row=document.createElement('div');row.className='cover-row';
     const meta=document.createElement('div');meta.className='cover-meta';
     const title=document.createElement('span');title.textContent=`${item.fac} — ${item.name}`;
+    if(item.life){const lb=document.createElement('span');lb.className='badge-life';lb.textContent='Life-saving';title.appendChild(lb)}
     const label=document.createElement('span');label.className=item.color;label.textContent=`${days(item.out)} (${item.status})`;
     meta.appendChild(title);meta.appendChild(label);
     const track=document.createElement('div');track.className='bar-track';track.setAttribute('role','img');
@@ -389,6 +560,9 @@ function render(){
   });
 
   const {list,afterStock}=plan();
+  renderSurplusShortage(list,dVal);
+  const impact=renderImpact(afterStock,dVal);
+  renderDataHealth();
   let stockoutsPrevented=0;
   MEDS.forEach(([,baseLead],m)=>FAC.forEach((_,f)=>{
     const lead=baseLead+dVal,cover=lead+SAFETY,r=rate(m,f);
@@ -408,12 +582,14 @@ function render(){
   box.innerHTML=list.length?'':'<p class="green">No safe transfer available.</p>';
   const transferData=[];
   list.forEach(p=>{
-    const d=document.createElement('div');d.className='card';
+    const d=document.createElement('div');
+    d.className='card'+(highlightTransferKey===p.key?' card-highlight':'');
+    d.dataset.transferKey=p.key;
     const medName=MEDS[p.m][0],fromFac=FAC[p.from],toFac=FAC[p.to];
     const why=p.type==='Prevent stockout'
       ?`${esc(toFac)} runs out in ${days(p.before)}, and a new order takes ${p.lead} days. This transfer arrives in ${p.t} day(s) and extends stock to ${days(p.after)}.${p.before!==null&&p.t>p.before?' <b class="red">It arrives after stock ends, so act urgently.</b>':''}`
       :`${esc(fromFac)} cannot use all its stock before expiry. ${esc(toFac)} can. About ${p.saved} units are saved from waste.`;
-    d.innerHTML=`<b>${esc(p.type)}:</b> send ${p.q} ${esc(medName)} from ${esc(fromFac)} to ${esc(toFac)}<p>${why}<br><small>Checked: sender stays covered for ${p.lead+SAFETY} days, and receiver can use the units before expiry.</small></p><button type="button">Approve</button><button type="button" class="alt">Reject</button>`;
+    d.innerHTML=`<b>${esc(p.type)}:</b> send ${p.q} ${esc(medName)}${lifeBadge(!!MEDS[p.m][3])} from ${esc(fromFac)} to ${esc(toFac)}<p>${why}<br><small>Checked: sender stays covered for ${p.lead+SAFETY} days, and receiver can use the units before expiry.</small></p><button type="button">Approve</button><button type="button" class="alt">Reject</button>`;
     const [yes,no]=d.querySelectorAll('button');
     yes.setAttribute('aria-label',`Approve transfer of ${p.q} ${medName} from ${fromFac} to ${toFac}`);
     no.setAttribute('aria-label',`Reject transfer of ${p.q} ${medName} from ${fromFac} to ${toFac}`);
@@ -426,8 +602,15 @@ function render(){
       render();
     };
     no.onclick=()=>{rejected.add(p.key);render()};
+    const urgency=p.type==='Prevent stockout'?(p.before!==null&&p.before<p.lead?'High':'Medium'):'Low';
+    const plainWhy=p.type==='Prevent stockout'
+      ?`${toFac} runs out in ${days(p.before)} and a new order takes ${p.lead} days. This transfer arrives in ${p.t} day(s) and extends stock to ${days(p.after)}.`
+      :`${fromFac} cannot use all its stock before expiry, but ${toFac} can. About ${p.saved} units are saved from waste.`;
+    const share=document.createElement('div');share.className='share-row';
+    addShareButtons(share,transferMessage({medicine:medName,life:!!MEDS[p.m][3],quantity:p.q,from:fromFac,to:toFac,travel:p.t,why:plainWhy,urgency}));
+    d.appendChild(share);
     box.appendChild(d);
-    transferData.push({key:p.key,type:p.type,medicine:medName,from:fromFac,to:toFac,quantity:p.q,travelDays:p.t,beforeDays:p.before,afterDays:p.after,leadTimeDays:p.lead,savedUnits:p.saved});
+    transferData.push({key:p.key,type:p.type,medicine:medName,from:fromFac,to:toFac,quantity:p.q,travelDays:p.t,beforeDays:p.before,afterDays:p.after,leadTimeDays:p.lead,savedUnits:p.saved,lifeSaving:!!MEDS[p.m][3]});
   });
   document.getElementById('log').innerHTML=approved.length?'<h3>Approved transfers &amp; audit log</h3><ul>'+approved.map(a=>`<li>${esc(a)}</li>`).join('')+'</ul>':'';
   document.getElementById('downloadLogBtn').disabled=auditLog.length===0;
@@ -442,8 +625,152 @@ function render(){
     expiryAlerts:expData,
     suggestedTransfers:transferData,
     purchasePlan:buyData,
-    approvedTransfers:approved.slice()
+    approvedTransfers:approved.slice(),
+    impact
   };
+}
+
+// --- Life-saving badge, WhatsApp sharing, impact and data health ---
+function lifeBadge(on){return on?' <span class="badge-life">Life-saving</span>':''}
+let toastTimer=null;
+function showToast(msg){
+  const t=document.getElementById('toast');if(!t)return;
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2400);
+}
+async function copyText(text){
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return true}}catch(_){}
+  try{
+    const ta=document.createElement('textarea');
+    ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    const ok=document.execCommand('copy');ta.remove();return ok;
+  }catch(_){return false}
+}
+function waUrl(msg){return 'https://wa.me/?text='+encodeURIComponent(msg)}
+function transferMessage(t){
+  return [`MedBridge transfer request (awaiting approval)`,
+    `Medicine: ${t.medicine}${t.life?' (LIFE-SAVING)':''}`,
+    `Quantity: ${t.quantity} units`,
+    `From: ${t.from}  ->  To: ${t.to}`,
+    `Travel time: ${t.travel} day(s)`,
+    `Why: ${t.why}`,
+    `Urgency: ${t.urgency}`].join('\n');
+}
+function buyMessage(b){
+  return [`MedBridge purchase request (awaiting approval)`,
+    `Facility: ${b.facility}`,
+    `Medicine: ${b.medicine}${b.lifeSaving?' (LIFE-SAVING)':''}`,
+    `Order quantity: ${b.unitsToOrder} units`,
+    `Supplier lead time: ${b.leadTimeDays} days`,
+    `Note: ${b.note}`].join('\n');
+}
+function addShareButtons(container,msg){
+  const copy=document.createElement('button');
+  copy.type='button';copy.className='alt sm';copy.textContent='Copy WhatsApp message';
+  copy.onclick=async()=>{
+    const ok=await copyText(msg);
+    showToast(ok?'Message copied. Paste it into WhatsApp.':'Could not copy. Use the Send via WhatsApp link instead.');
+  };
+  const a=document.createElement('a');
+  a.className='wa-link';a.href=waUrl(msg);a.target='_blank';a.rel='noopener noreferrer';a.textContent='Send via WhatsApp';
+  container.appendChild(copy);container.appendChild(a);
+}
+function shareCell(i,b){
+  return `<div class="share-row" style="margin-top:0"><button type="button" class="alt sm wa-copy" data-i="${i}">Copy WhatsApp message</button><a class="wa-link" href="${waUrl(buyMessage(b))}" target="_blank" rel="noopener noreferrer">Send via WhatsApp</a></div>`;
+}
+
+function renderImpact(afterStock,dVal){
+  const z={pairs:0,days:0,waste:0},a={pairs:0,days:0,waste:0};
+  MEDS.forEach(([,baseLead],m)=>FAC.forEach((_,f)=>{
+    const r=rate(m,f);
+    if(!isDemoData&&total(stock[m][f])===0&&r===0)return;
+    const win=Math.max(1,baseLead+dVal);
+    const b=sim(stock[m][f],r,win),c=sim(afterStock[m][f],r,win);
+    if(b.out!==null)z.pairs++;
+    if(c.out!==null)a.pairs++;
+    z.days+=b.shortDays;a.days+=c.shortDays;
+    z.waste+=sim(stock[m][f],r,YEAR).wasted;
+    a.waste+=sim(afterStock[m][f],r,YEAR).wasted;
+  }));
+  const rows=[
+    ['Items that run out before a new order can arrive',z.pairs,a.pairs],
+    ['Days without stock before orders arrive (all items combined)',z.days,a.days],
+    ['Units expected to expire unused (next 12 months)',z.waste,a.waste]
+  ];
+  const box=document.getElementById('impactBody');
+  box.textContent='';
+  const tbl=document.createElement('table');tbl.className='impact-table';
+  const head=document.createElement('tr');
+  ['Measure','Do nothing','If all suggestions are approved','Change'].forEach(h=>{const th=document.createElement('th');th.textContent=h;head.appendChild(th)});
+  tbl.appendChild(head);
+  rows.forEach(([label,x,y])=>{
+    const tr=document.createElement('tr');
+    const diff=x-y;
+    [label,String(x),String(y),diff>0?`${diff} fewer`:diff<0?`${-diff} more`:'No change'].forEach((txt,i)=>{
+      const td=document.createElement('td');
+      if(i===3&&diff>0){const sp=document.createElement('span');sp.className='impact-good';sp.textContent=txt;td.appendChild(sp)}
+      else td.textContent=txt;
+      tr.appendChild(td);
+    });
+    tbl.appendChild(tr);
+  });
+  box.appendChild(tbl);
+  return {doNothing:z,ifApproved:a};
+}
+
+function renderDataHealth(){
+  const cats={
+    zeroUse:{label:'Stock on hand but daily use is 0',pen:5,cap:20,items:[]},
+    noStock:{label:'Zero stock but usage exists',pen:5,cap:20,items:[]},
+    missing:{label:'No records (treated as zero)',pen:2,cap:10,items:[]},
+    soon:{label:'Batches expiring in under 7 days',pen:5,cap:20,items:[]},
+    large:{label:'Very large unit counts (over 100,000)',pen:5,cap:10,items:[]},
+    thin:{label:'Facility reports only one medicine',pen:10,cap:20,items:[]},
+    lowConf:{label:'Low forecast confidence',pen:3,cap:15,items:[]}
+  };
+  const addItem=(k,v)=>{if(!cats[k].items.includes(v))cats[k].items.push(v)};
+  const perFac=FAC.map(()=>0);
+  MEDS.forEach(([name],m)=>FAC.forEach((fac,f)=>{
+    const use=MEDS[m][2][f][0],batches=stock[m][f],have=total(batches),label=`${fac} - ${name}`;
+    if(use===0&&have===0){addItem('missing',label);return}
+    perFac[f]++;
+    if(use===0&&have>0)addItem('zeroUse',label);
+    if(have===0&&use>0)addItem('noStock',label);
+    batches.forEach(b=>{
+      if(b.q>0&&b.exp<7)addItem('soon',label);
+      if(b.q>100000)addItem('large',label);
+    });
+    if(use>0&&forecastConfidence(m,f)==='Low')addItem('lowConf',label);
+  }));
+  if(MEDS.length>1)FAC.forEach((fac,f)=>{if(perFac[f]===1)addItem('thin',fac)});
+  let score=100;
+  Object.values(cats).forEach(c=>{score-=Math.min(c.cap,c.items.length*c.pen)});
+  score=Math.max(0,score);
+  const grade=score>=85?['Good','green']:score>=60?['Fair','amber']:['Needs attention','red'];
+
+  const box=document.getElementById('healthBody');
+  box.textContent='';
+  const top=document.createElement('div');top.className='health-score';
+  const num=document.createElement('span');num.className='health-num';num.textContent=score+'/100';
+  const lab=document.createElement('span');lab.className=grade[1];lab.textContent=grade[0];
+  top.appendChild(num);top.appendChild(lab);box.appendChild(top);
+  const issues=Object.values(cats).filter(c=>c.items.length);
+  if(!issues.length){
+    const p=document.createElement('p');p.className='muted';p.textContent='No issues found in the current data.';box.appendChild(p);
+  }else{
+    const ul=document.createElement('ul');ul.className='health-list';
+    issues.forEach(c=>{
+      const li=document.createElement('li');
+      const shown=c.items.slice(0,3).join('; ');
+      li.textContent=`${c.label} (${c.items.length}): ${shown}${c.items.length>3?` and ${c.items.length-3} more`:''}`;
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+  }
+  const note=document.createElement('p');note.className='muted';note.style.marginBottom='0';
+  note.textContent=isDemoData?'Demo data is simulated.':'Usage history is generated from daily_use because the CSV has no history, so forecast confidence is indicative only. Warnings never block an upload.';
+  box.appendChild(note);
 }
 
 // --- CSV support ---
@@ -475,6 +802,8 @@ function loadCSVText(text){
   if(missing.length)throw new Error(`Missing required column(s): ${missing.join(', ')}. Expected: ${req.join(', ')}.`);
 
   const idx=Object.fromEntries(req.map(c=>[c,headers.indexOf(c)]));
+  const critIdx=headers.indexOf('critical');
+  if(lines.length>2001)throw new Error('Too many rows (limit 2000).');
   const facList=[],medMap=new Map();
   const getFacIdx=name=>{let i=facList.indexOf(name);if(i===-1){i=facList.length;facList.push(name)}return i};
 
@@ -498,8 +827,9 @@ function loadCSVText(text){
     const leadDays=num('lead_time_days','lead_time_days');
 
     const fi=getFacIdx(fac);
-    if(!medMap.has(med))medMap.set(med,{lead:leadDays,byFac:new Map()});
+    if(!medMap.has(med))medMap.set(med,{lead:leadDays,byFac:new Map(),life:false});
     const mEntry=medMap.get(med);
+    if(critIdx>=0&&/^(yes|y|true|1)$/i.test(cols[critIdx]||''))mEntry.life=true;
     if(leadDays>mEntry.lead)mEntry.lead=leadDays;
     if(!mEntry.byFac.has(fi))mEntry.byFac.set(fi,{dailyUse,batches:[]});
     mEntry.byFac.get(fi).batches.push([units,Math.round(expDays)]);
@@ -513,20 +843,21 @@ function loadCSVText(text){
     FAC.map((_,fi)=>{
       const fData=info.byFac.get(fi);
       return fData?[fData.dailyUse,fData.batches]:[0,[]];
-    })
+    }),
+    info.life
   ]);
   isDemoData=false;
-  document.getElementById('dataNotice').textContent=`Uploaded CSV (${FAC.length} facilities) — Data is simulated`;
+  document.getElementById('dataNotice').textContent=`Uploaded CSV data (${FAC.length} facilities)`;
   init();render();
   return {facilities:FAC.length,medicines:MEDS.length,rows:lines.length-1};
 }
 
 function buildSampleCSV(){
-  const rows=['facility,medicine,daily_use,units,days_to_expiry,lead_time_days'];
-  DEMO_MEDS.forEach(([med,lead,facs])=>{
+  const rows=['facility,medicine,daily_use,units,days_to_expiry,lead_time_days,critical'];
+  DEMO_MEDS.forEach(([med,lead,facs,life])=>{
     facs.forEach(([dailyUse,batches],fi)=>{
       batches.forEach(([units,exp])=>{
-        rows.push(`${DEMO_FAC[fi]},${med},${dailyUse},${units},${exp},${lead}`);
+        rows.push(`${DEMO_FAC[fi]},${med},${dailyUse},${units},${exp},${lead},${life?'yes':'no'}`);
       });
     });
   });
@@ -550,6 +881,11 @@ function localAnalyst(question,ctx){
 
   const urgent=risks.filter(x=>x.runsOutInDays!==null);
   const topRisk=urgent[0];
+
+  if(/impact|benefit|cost of|do nothing|saved|savings/.test(q)&&ctx.impact){
+    const z=ctx.impact.doNothing,a=ctx.impact.ifApproved;
+    return `If you do nothing: ${z.pairs} item(s) run out before a new order can arrive (${z.days} days without stock in total) and ${z.waste} units may expire unused. If all ${s.transfersPending} suggested transfer(s) are approved: ${a.pairs} item(s) run out (${a.days} days without stock) and ${a.waste} units may expire. Figures use simulated data.`;
+  }
 
   if(/expire|expiry|waste|unused/.test(q)){
     if(!exp.length)return 'No units are projected to expire unused in the next 365 days under current demand.';
@@ -591,7 +927,7 @@ function localAnalyst(question,ctx){
     const criticals=risks.filter(x=>x.status==='Critical');
     const coverInfo=transfers.find(t=>t.to===topRisk.facility&&t.medicine===topRisk.medicine);
     const fix=coverInfo?` A ${coverInfo.quantity}-unit transfer from ${coverInfo.from} can extend cover to ${days(coverInfo.afterDays)}.`:' An immediate purchase order is needed.';
-    return `${topRisk.facility} is most at risk for ${topRisk.medicine}: only ${topRisk.stock} units remain at ${topRisk.dailyUse}/day, running out in ${days(topRisk.runsOutInDays)} against a ${topRisk.leadTimeDays}-day lead time (${criticals.length} critical item(s) total).${fix}`;
+    return `${topRisk.facility} is most at risk for ${topRisk.medicine}: only ${topRisk.stock} units remain at ${topRisk.dailyUse}/day, running out in ${days(topRisk.runsOutInDays)} against a ${topRisk.leadTimeDays}-day lead time (${criticals.length} critical item(s) total).${fix}${topRisk.lifeSaving?' This is a life-saving medicine, so it is ranked first.':''}`;
   }
 
   // Match specific facility or medicine mentioned
@@ -599,7 +935,7 @@ function localAnalyst(question,ctx){
   const matchedFac=risks.find(x=>q.includes(x.facility.toLowerCase()));
   if(matchedMed||matchedFac){
     const subset=risks.filter(x=>(!matchedMed||x.medicine===matchedMed.medicine)&&(!matchedFac||x.facility===matchedFac.facility));
-    return subset.slice(0,3).map(x=>`${x.facility} — ${x.medicine}: ${x.stock} units (${x.dailyUse}/day), runs out in ${days(x.runsOutInDays)} [${x.status}]`).join('. ')+'.';
+    return subset.slice(0,3).map(x=>`${x.facility} — ${x.medicine}: ${x.stock} units (${x.dailyUse}/day, ${x.confidence} confidence), runs out in ${days(x.runsOutInDays)} vs ${x.leadTimeDays}-day lead time [${x.status}]`).join('. ')+'.';
   }
 
   if(/order|buy|purchase/.test(q)){
@@ -628,7 +964,7 @@ function showAskResult(question,answer,isAI){
 function localActionPlan(ctx){
   const actions=[];
   const usedPairs=new Set();
-  const risks=ctx.stockoutWarnings.slice().sort((a,b)=>(a.runsOutInDays??999)-(b.runsOutInDays??999));
+  const risks=ctx.stockoutWarnings.slice(); // already ranked: life-saving first, then days until stockout
 
   for(const item of risks){
     if(actions.length>=5)break;
@@ -641,8 +977,8 @@ function localActionPlan(ctx){
         action:`Approve transfer of ${t.quantity} units from ${t.from} to ${t.to}`,
         facility:item.facility,
         medicine:item.medicine,
-        reason:`${item.facility} has ${item.stock} units (${item.dailyUse}/day) and runs out in ${days(item.runsOutInDays)} vs ${item.leadTimeDays}d lead time; transfer arrives in ${t.travelDays}d and extends cover to ${days(t.afterDays)}.`,
-        urgency:item.status==='Critical'?'High':'Medium',
+        reason:`${item.lifeSaving?'Life-saving medicine. ':''}${item.facility} has ${item.stock} units (${item.dailyUse}/day) and runs out in ${days(item.runsOutInDays)} vs ${item.leadTimeDays}d lead time; transfer arrives in ${t.travelDays}d and extends cover to ${days(t.afterDays)}.`,
+        urgency:(item.status==='Critical'||item.lifeSaving)?'High':'Medium',
         risk_if_ignored:`Stockout in ${days(item.runsOutInDays)} before replenishment arrives in ${item.leadTimeDays} days.`,
         transferKey:t.key
       });
@@ -654,8 +990,8 @@ function localActionPlan(ctx){
           action:`Order ${b.unitsToOrder} units for ${b.facility}`,
           facility:item.facility,
           medicine:item.medicine,
-          reason:`${item.facility} runs out in ${days(item.runsOutInDays)} (${item.stock} units at ${item.dailyUse}/day). ${b.note} (lead time ${b.leadTimeDays} days).`,
-          urgency:item.status==='Critical'?'High':'Medium',
+          reason:`${item.lifeSaving?'Life-saving medicine. ':''}${item.facility} runs out in ${days(item.runsOutInDays)} (${item.stock} units at ${item.dailyUse}/day). ${b.note} (lead time ${b.leadTimeDays} days).`,
+          urgency:(item.status==='Critical'||item.lifeSaving)?'High':'Medium',
           risk_if_ignored:`Unmet patient demand after ${days(item.runsOutInDays)}.`,
           transferKey:null
         });
@@ -841,15 +1177,345 @@ function downloadApprovedCSV(){
   URL.revokeObjectURL(url);
 }
 
-async function askMedBridge(question){
+// --- Tabs, Filters, Charts, Surplus & Shortage, Explain ---
+const TAB_IDS=['overview','stockouts','demand','surplus','expiry','transfers','purchasing','ai'];
+function switchTab(tabId){
+  if(!TAB_IDS.includes(tabId))return;
+  TAB_IDS.forEach(id=>{
+    const btn=document.getElementById('tab-'+id);
+    const panel=document.getElementById('panel-'+id);
+    const active=id===tabId;
+    btn.setAttribute('aria-selected',active?'true':'false');
+    btn.tabIndex=active?0:-1;
+    panel.hidden=!active;
+  });
+}
+
+function renderRiskTable(){
+  const query=(document.getElementById('riskSearch')?.value||'').trim().toLowerCase();
+  const statusFilter=document.getElementById('riskFilter')?.value||'All';
+  const filtered=currentRiskRows.filter(row=>{
+    if(statusFilter!=='All'&&row.status!==statusFilter)return false;
+    if(query&&!row.facility.toLowerCase().includes(query)&&!row.medicine.toLowerCase().includes(query))return false;
+    return true;
+  });
+
+  const box=document.getElementById('risk');
+  box.textContent='';
+  if(!filtered.length){
+    const p=document.createElement('p');
+    p.className='muted';
+    p.textContent=currentRiskRows.length?'No matching rows for the current search/filter.':'Nothing to act on.';
+    box.appendChild(p);
+    return;
+  }
+
+  const tbl=document.createElement('table');
+  const thead=document.createElement('tr');
+  ['Facility','Medicine','Stock','Daily use','Confidence','Runs out in','Status','Action'].forEach(h=>{
+    const th=document.createElement('th');th.textContent=h;thead.appendChild(th);
+  });
+  tbl.appendChild(thead);
+
+  filtered.forEach(row=>{
+    const tr=document.createElement('tr');
+    const cConf=row.confidence==='Low'?'red':row.confidence==='Medium'?'amber':'green';
+    const cStat=row.status==='Critical'?'red':row.status==='Watch'?'amber':'green';
+    const cells=[
+      {txt:row.facility},
+      {txt:row.medicine},
+      {txt:String(row.stock)},
+      {txt:row.dailyUse.toFixed(1)},
+      {txt:row.confidence,cls:cConf},
+      {txt:days(row.runsOutInDays)},
+      {txt:row.status,cls:cStat}
+    ];
+    cells.forEach(c=>{
+      const td=document.createElement('td');
+      if(c.cls){
+        const sp=document.createElement('span');sp.className=c.cls;sp.textContent=c.txt;td.appendChild(sp);
+      }else{
+        td.textContent=c.txt;
+      }
+      tr.appendChild(td);
+    });
+    const tdBtn=document.createElement('td');
+    const btn=document.createElement('button');
+    btn.type='button';btn.className='alt sm';btn.textContent='Explain';
+    btn.setAttribute('aria-label',`Explain stockout risk for ${row.medicine} at ${row.facility}`);
+    btn.onclick=()=>explainRow(row);
+    tdBtn.appendChild(btn);
+    tr.appendChild(tdBtn);
+    tbl.appendChild(tr);
+  });
+  box.appendChild(tbl);
+}
+
+function explainRow(row){
+  const transfer=lastComputed?.suggestedTransfers?.find(t=>t.to===row.facility&&t.medicine===row.medicine);
+  const transferPart=transfer?` A suggested transfer of ${transfer.quantity} units from ${transfer.from} arrives in ${transfer.travelDays} day(s) and extends cover to ${days(transfer.afterDays)}.`:'';
+  const q=`Explain ${row.facility} ${row.medicine}: ${row.stock} units on hand, ${row.dailyUse}/day daily use, runs out in ${days(row.runsOutInDays)}, ${row.leadTimeDays}-day supplier lead time, ${row.confidence} forecast confidence (${row.status}).`;
+  const localExplain=()=>{
+    return `${row.facility} — ${row.medicine} (${row.status}): ${row.stock} units on hand at ${row.dailyUse}/day means stock runs out in ${days(row.runsOutInDays)} against a ${row.leadTimeDays}-day supplier lead time. Forecast confidence is ${row.confidence}.${transferPart}${row.status==='OK'?' Coverage exceeds safety lead time.':''}`;
+  };
+  switchTab('ai');
+  document.getElementById('askInput').value=q;
+  askMedBridge(q,localExplain);
+}
+
+function syncChartSelects(){
+  const pairs=[['projFac','projMed'],['demFac','demMed']];
+  pairs.forEach(([fId,mId])=>{
+    const fSel=document.getElementById(fId);
+    const mSel=document.getElementById(mId);
+    const prevF=Number(fSel.value);
+    const prevM=Number(mSel.value);
+    fSel.textContent='';
+    FAC.forEach((name,i)=>{
+      const opt=document.createElement('option');opt.value=String(i);opt.textContent=name;fSel.appendChild(opt);
+    });
+    mSel.textContent='';
+    MEDS.forEach(([name],i)=>{
+      const opt=document.createElement('option');opt.value=String(i);opt.textContent=name;mSel.appendChild(opt);
+    });
+    fSel.value=Number.isInteger(prevF)&&prevF>=0&&prevF<FAC.length?String(prevF):'0';
+    mSel.value=Number.isInteger(prevM)&&prevM>=0&&prevM<MEDS.length?String(prevM):'0';
+  });
+}
+
+function project60(batches,r){
+  const b=batches.map(x=>({...x})).sort((x,y)=>x.exp-y.exp);
+  const series=[];
+  for(let d=0;d<=60;d++){
+    for(const x of b){if(x.q>0&&d>=x.exp)x.q=0}
+    series.push(Math.round(total(b)));
+    if(d===60)break;
+    let need=r;
+    for(const x of b){
+      if(x.q<=0||d<x.from)continue;
+      const use=Math.min(x.q,need);x.q-=use;need-=use;
+    }
+  }
+  return series;
+}
+
+function svgEl(tag,attrs){
+  const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,String(v)));
+  return el;
+}
+
+function renderProjectionChart(){
+  const f=Math.min(FAC.length-1,Math.max(0,Number(document.getElementById('projFac').value)||0));
+  const m=Math.min(MEDS.length-1,Math.max(0,Number(document.getElementById('projMed').value)||0));
+  const wrap=document.getElementById('projChartWrap');
+  const sumEl=document.getElementById('projSummary');
+  wrap.textContent='';
+  const r=rate(m,f),lead=MEDS[m][1]+delay(),series=project60(stock[m][f],r);
+  const res=sim(stock[m][f],r,YEAR);
+  const maxY=Math.max(10,...series);
+
+  const W=640,H=230,L=56,R=20,T=20,B=40;
+  const pw=W-L-R,ph=H-T-B;
+  const xPos=d=>L+(d/60)*pw;
+  const yPos=v=>T+ph-(v/maxY)*ph;
+
+  const svg=svgEl('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':`60-day stock projection for ${MEDS[m][0]} at ${FAC[f]}`});
+
+  // Grid & Y ticks
+  [0,0.5,1].forEach(frac=>{
+    const val=Math.round(maxY*frac),y=yPos(val);
+    svg.appendChild(svgEl('line',{x1:L,y1:y,x2:W-R,y2:y,stroke:'#e3ebe9','stroke-width':1}));
+    const txt=svgEl('text',{x:L-8,y:y+4,'text-anchor':'end','font-size':11,fill:'#425d56'});
+    txt.textContent=String(val);svg.appendChild(txt);
+  });
+
+  // Zero-stock shading
+  const zeroIdx=series.findIndex(v=>v<=0);
+  if(zeroIdx!==-1){
+    const zx=xPos(zeroIdx);
+    svg.appendChild(svgEl('rect',{x:zx,y:T,width:(W-R)-zx,height:ph,fill:'#b3261e','fill-opacity':0.10}));
+    const zLbl=svgEl('text',{x:Math.min(W-R-4,zx+6),y:T+14,'font-size':11,fill:'#b3261e','font-weight':700});
+    zLbl.textContent='Zero stock';svg.appendChild(zLbl);
+  }
+
+  // Lead time vertical marker
+  if(lead<=60){
+    const lx=xPos(lead);
+    svg.appendChild(svgEl('line',{x1:lx,y1:T,x2:lx,y2:T+ph,stroke:'#8a5200','stroke-width':2,'stroke-dasharray':'5,4'}));
+    const lTxt=svgEl('text',{x:Math.min(W-R-55,lx+4),y:T+28,'font-size':11,fill:'#8a5200','font-weight':700});
+    lTxt.textContent=`Lead ${lead}d`;svg.appendChild(lTxt);
+  }
+
+  // Axes
+  svg.appendChild(svgEl('line',{x1:L,y1:T,x2:L,y2:T+ph,stroke:'#6f8882','stroke-width':1.5}));
+  svg.appendChild(svgEl('line',{x1:L,y1:T+ph,x2:W-R,y2:T+ph,stroke:'#6f8882','stroke-width':1.5}));
+  [0,15,30,45,60].forEach(d=>{
+    const tx=xPos(d);
+    const t=svgEl('text',{x:tx,y:T+ph+16,'text-anchor':'middle','font-size':11,fill:'#425d56'});
+    t.textContent=d+'d';svg.appendChild(t);
+  });
+  const xTitle=svgEl('text',{x:L+pw/2,y:H-6,'text-anchor':'middle','font-size':11,fill:'#2e4842','font-weight':600});
+  xTitle.textContent='Days from today (0 to 60)';svg.appendChild(xTitle);
+  const yTitle=svgEl('text',{x:14,y:T+ph/2,'text-anchor':'middle','font-size':11,fill:'#2e4842','font-weight':600,transform:`rotate(-90 14 ${T+ph/2})`});
+  yTitle.textContent='Units remaining';svg.appendChild(yTitle);
+
+  // Stock line
+  const pts=series.map((v,d)=>`${xPos(d).toFixed(1)},${yPos(v).toFixed(1)}`).join(' ');
+  svg.appendChild(svgEl('polyline',{fill:'none',stroke:'#0d5c4b','stroke-width':2.5,points:pts}));
+
+  wrap.appendChild(svg);
+  const startUnits=series[0];
+  sumEl.textContent=res.out===null
+    ?`${FAC[f]} — ${MEDS[m][0]}: starts at ${startUnits} units (${r.toFixed(1)}/day) and stays above zero past day 60 (lead time ${lead} days).`
+    :`${FAC[f]} — ${MEDS[m][0]}: starts at ${startUnits} units (${r.toFixed(1)}/day) and reaches zero in ${days(res.out)} (${res.out<lead?'before':'after'} the ${lead}-day supplier lead time).`;
+}
+
+function renderDemandChart(){
+  const f=Math.min(FAC.length-1,Math.max(0,Number(document.getElementById('demFac').value)||0));
+  const m=Math.min(MEDS.length-1,Math.max(0,Number(document.getElementById('demMed').value)||0));
+  const wrap=document.getElementById('demChartWrap');
+  const sumEl=document.getElementById('demSummary');
+  wrap.textContent='';
+
+  const arr=hist[m][f],fRate=rate(m,f),avg90=mean(arr),avg14=mean(arr.slice(-14));
+  const maxY=Math.max(5,...arr,fRate)*1.15;
+  const W=640,H=230,L=56,R=20,T=20,B=40;
+  const pw=W-L-R,ph=H-T-B;
+  const xPos=i=>L+(i/(arr.length-1))*pw;
+  const yPos=v=>T+ph-(v/maxY)*ph;
+
+  const svg=svgEl('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':`90-day daily usage and forecast for ${MEDS[m][0]} at ${FAC[f]}`});
+
+  [0,0.5,1].forEach(frac=>{
+    const val=Math.round(maxY*frac),y=yPos(val);
+    svg.appendChild(svgEl('line',{x1:L,y1:y,x2:W-R,y2:y,stroke:'#e3ebe9','stroke-width':1}));
+    const txt=svgEl('text',{x:L-8,y:y+4,'text-anchor':'end','font-size':11,fill:'#425d56'});
+    txt.textContent=String(val);svg.appendChild(txt);
+  });
+
+  // Axes
+  svg.appendChild(svgEl('line',{x1:L,y1:T,x2:L,y2:T+ph,stroke:'#6f8882','stroke-width':1.5}));
+  svg.appendChild(svgEl('line',{x1:L,y1:T+ph,x2:W-R,y2:T+ph,stroke:'#6f8882','stroke-width':1.5}));
+  [1,30,60,90].forEach(dayNum=>{
+    const tx=xPos(dayNum-1);
+    const t=svgEl('text',{x:tx,y:T+ph+16,'text-anchor':'middle','font-size':11,fill:'#425d56'});
+    t.textContent='Day '+dayNum;svg.appendChild(t);
+  });
+  const xTitle=svgEl('text',{x:L+pw/2,y:H-6,'text-anchor':'middle','font-size':11,fill:'#2e4842','font-weight':600});
+  xTitle.textContent='Past 90 days (Day 90 = most recent)';svg.appendChild(xTitle);
+  const yTitle=svgEl('text',{x:14,y:T+ph/2,'text-anchor':'middle','font-size':11,fill:'#2e4842','font-weight':600,transform:`rotate(-90 14 ${T+ph/2})`});
+  yTitle.textContent='Units / day';svg.appendChild(yTitle);
+
+  // 90-day usage line
+  const pts=arr.map((v,i)=>`${xPos(i).toFixed(1)},${yPos(v).toFixed(1)}`).join(' ');
+  svg.appendChild(svgEl('polyline',{fill:'none',stroke:'#1b6e58','stroke-width':2,points:pts}));
+
+  // Forecast dashed line
+  const fy=yPos(fRate);
+  svg.appendChild(svgEl('line',{x1:L,y1:fy,x2:W-R,y2:fy,stroke:'#b3261e','stroke-width':2,'stroke-dasharray':'6,4'}));
+  const fLbl=svgEl('text',{x:W-R-4,y:Math.max(T+12,fy-6),'text-anchor':'end','font-size':11,fill:'#b3261e','font-weight':700});
+  fLbl.textContent=`Forecast: ${fRate.toFixed(1)}/day`;svg.appendChild(fLbl);
+
+  wrap.appendChild(svg);
+  sumEl.textContent=`${FAC[f]} — ${MEDS[m][0]}: 90-day avg ${avg90.toFixed(1)}/day, last 14-day avg ${avg14.toFixed(1)}/day, current forecast ${fRate.toFixed(1)}/day (${Math.round(mult()*100)}% demand).`;
+}
+
+function renderSurplusShortage(transferList,dVal){
+  const box=document.getElementById('surplusList');
+  box.textContent='';
+  MEDS.forEach(([medName,baseLead],m)=>{
+    const lead=baseLead+dVal,cover=lead+SAFETY;
+    const rows=[];
+    FAC.forEach((fac,f)=>{
+      const onHand=Math.round(total(stock[m][f])),r=rate(m,f);
+      if(!isDemoData&&onHand===0&&r===0)return;
+      const needed=Math.ceil(r*cover);
+      const diff=onHand-needed;
+      const tol=Math.max(5,Math.round(needed*0.1));
+      const state=diff<0?'Shortage':diff<=tol?'Balanced':'Surplus';
+      rows.push({f,fac,onHand,needed,diff,state});
+    });
+    if(!rows.length)return;
+
+    const card=document.createElement('div');card.className='card';
+    const h=document.createElement('h3');h.style.marginTop='0';
+    h.textContent=`${medName} (target cover: ${cover} days = ${lead}d lead + ${SAFETY}d safety)`;
+    card.appendChild(h);
+
+    const maxUnits=Math.max(1,...rows.map(x=>Math.max(x.onHand,x.needed)));
+    rows.forEach(row=>{
+      const item=document.createElement('div');item.className='ss-item';
+      const top=document.createElement('div');top.className='cover-meta';
+      const left=document.createElement('strong');left.textContent=row.fac;
+      const right=document.createElement('span');
+      right.className=row.state==='Shortage'?'red':row.state==='Balanced'?'amber':'green';
+      const diffText=row.diff>0?`${row.diff} units over`:row.diff<0?`${Math.abs(row.diff)} units under`:'0 units difference';
+      right.textContent=`${row.state} (${diffText})`;
+      top.appendChild(left);top.appendChild(right);
+      item.appendChild(top);
+
+      const bars=document.createElement('div');bars.className='ss-bars';
+      [
+        {lbl:`On hand: ${row.onHand}`,val:row.onHand,cls:row.state==='Shortage'?'bar-red':row.state==='Balanced'?'bar-amber':'bar-green'},
+        {lbl:`Needed: ${row.needed}`,val:row.needed,cls:'bar-need'}
+      ].forEach(b=>{
+        const br=document.createElement('div');br.className='ss-bar-row';
+        const span=document.createElement('span');span.textContent=b.lbl;
+        const trk=document.createElement('div');trk.className='bar-track';trk.setAttribute('role','img');
+        trk.setAttribute('aria-label',`${row.fac} ${medName} ${b.lbl}`);
+        const fill=document.createElement('div');fill.className=`bar-fill ${b.cls}`;
+        fill.style.width=Math.max(2,Math.round((b.val/maxUnits)*100))+'%';
+        trk.appendChild(fill);
+        br.appendChild(span);br.appendChild(trk);bars.appendChild(br);
+      });
+      item.appendChild(bars);
+
+      if(row.state==='Shortage'){
+        const match=transferList.find(t=>t.m===m&&t.to===row.f);
+        const linkRow=document.createElement('div');linkRow.style.marginTop='4px';
+        if(match){
+          const txt=document.createElement('small');
+          txt.textContent=`Suggested transfer: ${match.q} units from ${FAC[match.from]} (${match.t}d travel) `;
+          const btn=document.createElement('button');btn.type='button';btn.className='alt sm';
+          btn.textContent='View transfer';
+          btn.onclick=()=>{
+            highlightTransferKey=match.key;
+            switchTab('transfers');
+            render();
+            const el=document.querySelector(`[data-transfer-key="${match.key}"]`);
+            if(el)el.scrollIntoView({behavior:'smooth',block:'center'});
+          };
+          linkRow.appendChild(txt);linkRow.appendChild(btn);
+        }else{
+          const txt=document.createElement('small');
+          txt.textContent='No safe transfer available — check Purchasing tab.';
+          linkRow.appendChild(txt);
+        }
+        item.appendChild(linkRow);
+      }
+      card.appendChild(item);
+    });
+    box.appendChild(card);
+  });
+}
+
+async function askMedBridge(question,fallbackOverride){
   const q=question.trim();
   if(!q)return;
   const box=document.getElementById('askAnswer');
   box.hidden=false;
-  box.innerHTML=`<div><b>Q:</b> ${esc(q)}</div><p style="margin:6px 0 0">Analyzing current supply plan...</p>`;
+  box.textContent='';
+  const qDiv=document.createElement('div');
+  const qb=document.createElement('b');qb.textContent='Q: ';
+  qDiv.appendChild(qb);qDiv.appendChild(document.createTextNode(q));
+  const waitP=document.createElement('p');waitP.style.margin='6px 0 0';waitP.textContent='Analyzing current supply plan...';
+  box.appendChild(qDiv);box.appendChild(waitP);
+
+  const runFallback=()=>typeof fallbackOverride==='function'?fallbackOverride():localAnalyst(q,lastComputed);
 
   if(window.location.protocol==='file:'){
-    showAskResult(q,localAnalyst(q,lastComputed),false);
+    showAskResult(q,runFallback(),false);
     return;
   }
 
@@ -867,11 +1533,33 @@ async function askMedBridge(question){
     }
     throw new Error('Empty AI response');
   }catch(_){
-    showAskResult(q,localAnalyst(q,lastComputed),false);
+    showAskResult(q,runFallback(),false);
   }
 }
 
 // --- Event wiring ---
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.onclick=()=>switchTab(btn.dataset.tab);
+  btn.onkeydown=e=>{
+    const i=TAB_IDS.indexOf(btn.dataset.tab);
+    let next=-1;
+    if(e.key==='ArrowRight')next=(i+1)%TAB_IDS.length;
+    else if(e.key==='ArrowLeft')next=(i-1+TAB_IDS.length)%TAB_IDS.length;
+    else if(e.key==='Home')next=0;
+    else if(e.key==='End')next=TAB_IDS.length-1;
+    if(next!==-1){
+      e.preventDefault();
+      switchTab(TAB_IDS[next]);
+      document.getElementById('tab-'+TAB_IDS[next]).focus();
+    }
+  };
+});
+document.getElementById('riskSearch').oninput=renderRiskTable;
+document.getElementById('riskFilter').onchange=renderRiskTable;
+document.getElementById('projFac').onchange=renderProjectionChart;
+document.getElementById('projMed').onchange=renderProjectionChart;
+document.getElementById('demFac').onchange=renderDemandChart;
+document.getElementById('demMed').onchange=renderDemandChart;
 document.getElementById('mult').oninput=render;
 document.getElementById('delay').oninput=render;
 document.getElementById('scenDengue').onclick=()=>{
@@ -887,6 +1575,14 @@ document.getElementById('scenNormal').onclick=()=>{
   document.getElementById('delay').value=0;
   render();
 };
+document.getElementById('buy').addEventListener('click',async e=>{
+  const btn=e.target.closest('.wa-copy');
+  if(!btn||!lastComputed)return;
+  const item=lastComputed.purchasePlan[Number(btn.dataset.i)];
+  if(!item)return;
+  const ok=await copyText(buyMessage(item));
+  showToast(ok?'Message copied. Paste it into WhatsApp.':'Could not copy. Use the Send via WhatsApp link instead.');
+});
 document.getElementById('genPlanBtn').onclick=generateActionPlan;
 document.getElementById('downloadLogBtn').onclick=downloadApprovedCSV;
 document.getElementById('reset').onclick=()=>{
@@ -921,6 +1617,7 @@ document.getElementById('downloadCsv').onclick=()=>{
 document.getElementById('csvFile').onchange=e=>{
   const file=e.target.files&&e.target.files[0];
   if(!file)return;
+  if(file.size>1000000){setCsvStatus('File is too large (limit 1 MB).',true);e.target.value='';return;}
   const reader=new FileReader();
   reader.onload=()=>{
     try{
